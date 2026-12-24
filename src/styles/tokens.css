@@ -1,0 +1,45 @@
+:root {
+  --ink: #0a0d0c;
+  --forest: #173d2e;
+  --forest-mid: #2e6b4f;
+  --amber: #e8862d;
+  --amber-soft: #f4b25a;
+  --bone: #f1e9d8;
+  --mist: #9fb2a7;
+  --crimson: #b23a2e;
+
+  --surface: #0f1513;
+  --surface-raised: #14201b;
+  --line: rgba(241, 233, 216, 0.14);
+  --line-strong: rgba(241, 233, 216, 0.28);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  --content-max: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --nav-height: 3.75rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 620ms;
+
+  --shadow-deep: 0 24px 80px rgba(0, 0, 0, 0.45);
+  --focus-ring: 0 0 0 2px var(--ink), 0 0 0 4px var(--amber-soft);
+}

@@ -1,0 +1,81 @@
+import { useEffect, useState } from 'react';
+
+type SectionId = 'top' | 'about' | 'projects' | 'skills' | 'contact';
+
+const SECTION_IDS: SectionId[] = ['top', 'about', 'projects', 'skills', 'contact'];
+
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+];
+
+function getInitialSection(): SectionId {
+  if (typeof window === 'undefined') return 'top';
+  const hash = window.location.hash.slice(1) as SectionId;
+  return SECTION_IDS.includes(hash) ? hash : 'top';
+}
+
+export function CheckpointNav() {
+  const [activeId, setActiveId] = useState<SectionId>(getInitialSection);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (section): section is HTMLElement => section !== null,
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (!visible) return;
+        const id = visible.target.id as SectionId;
+        if (SECTION_IDS.includes(id)) setActiveId(id);
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const isActive = (id: SectionId) => activeId === id;
+
+  return (
+    <nav className="checkpoint-nav" aria-label="Checkpoint navigation">
+      <div className="checkpoint-nav__inner">
+        <a
+          className={`checkpoint-nav__brand${isActive('top') ? ' checkpoint-nav__brand--active' : ''}`}
+          href="#top"
+          aria-current={isActive('top') ? 'location' : undefined}
+        >
+          Re:Portfolio
+        </a>
+        <ul className="checkpoint-nav__links">
+          {links.map((link) => {
+            const id = link.href.slice(1) as SectionId;
+            const active = isActive(id);
+
+            return (
+              <li key={link.href}>
+                <a
+                  className={`checkpoint-nav__link${active ? ' checkpoint-nav__link--active' : ''}`}
+                  href={link.href}
+                  aria-current={active ? 'location' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </nav>
+  );
+}

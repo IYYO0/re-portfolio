@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { HERO_LOOP_LINES, profile } from './profile';
+
+describe('profile data', () => {
+  it('has a complete placeholder profile with 3 projects and skills', () => {
+    expect(profile.name.length).toBeGreaterThan(0);
+    expect(profile.role.length).toBeGreaterThan(0);
+    expect(profile.projects).toHaveLength(3);
+    expect(
+      profile.projects.every((p) => p.title && p.summary && p.detail && p.tags.length > 0),
+    ).toBe(true);
+    expect(profile.skillGroups.length).toBeGreaterThanOrEqual(3);
+    expect(profile.socials.length).toBeGreaterThanOrEqual(2);
+    expect(profile.email).toContain('@');
+  });
+
+  it('has a hero line for at least 4 loop states', () => {
+    expect(HERO_LOOP_LINES.length).toBeGreaterThanOrEqual(4);
+  });
+});
