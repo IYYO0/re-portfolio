@@ -1,0 +1,16 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  background: #0a0d0c;
+  color: #f1e9d8;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
