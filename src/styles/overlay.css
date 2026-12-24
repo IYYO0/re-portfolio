@@ -1,0 +1,171 @@
+.death-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(178, 58, 46, 0.22), transparent 34rem),
+    rgba(8, 11, 10, 0.97);
+  color: var(--bone);
+  text-align: center;
+  isolation: isolate;
+}
+
+.death-overlay__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(241, 233, 216, 0.035) 0,
+    rgba(241, 233, 216, 0.035) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.death-overlay__hand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(34rem, 92vw);
+  color: var(--crimson);
+  transform: translate(-50%, -52%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.death-overlay__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--gutter);
+}
+
+.death-overlay__kicker {
+  color: var(--amber-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.death-overlay__title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 12vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  color: var(--bone);
+}
+
+.death-overlay--dying .death-overlay__title::before,
+.death-overlay--dying .death-overlay__title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.death-overlay--dying .death-overlay__title::before {
+  color: var(--crimson);
+  transform: translate(-3px, 1px);
+  clip-path: inset(8% 0 58% 0);
+  animation: death-glitch-a 420ms steps(2, end) infinite;
+}
+
+.death-overlay--dying .death-overlay__title::after {
+  color: var(--amber-soft);
+  transform: translate(3px, -1px);
+  clip-path: inset(56% 0 6% 0);
+  animation: death-glitch-b 360ms steps(2, end) infinite;
+}
+
+.death-overlay__meta {
+  color: var(--mist);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+}
+
+.death-overlay__loop {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.death-overlay--dying {
+  animation: death-in 300ms var(--ease-out) both;
+}
+
+.death-overlay--rewinding {
+  animation: death-out 450ms var(--ease-out) both;
+}
+
+.death-overlay--rewinding .death-overlay__title {
+  color: var(--amber-soft);
+  transform: scale(1.04);
+  transition: transform 450ms var(--ease-out);
+}
+
+@keyframes death-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes death-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+
+@keyframes death-glitch-a {
+  0%,
+  100% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(3px, -2px);
+  }
+}
+
+@keyframes death-glitch-b {
+  0%,
+  100% {
+    transform: translate(3px, -1px);
+  }
+  50% {
+    transform: translate(-2px, 2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .death-overlay--dying .death-overlay__title::before,
+  .death-overlay--dying .death-overlay__title::after {
+    display: none;
+  }
+
+  .death-overlay--rewinding .death-overlay__title {
+    transform: none;
+    transition: none;
+  }
+}
