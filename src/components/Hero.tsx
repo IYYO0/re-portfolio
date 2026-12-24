@@ -43,9 +43,6 @@ export function Hero({ onTriggerDeath, loopCount, secretUnlocked }: HeroProps) {
 
       <div className="hero__inner">
         <header className="hero__masthead">
-          <a className="hero__brand" href="#top">
-            Re:Portfolio
-          </a>
           <span className="hero__chapter">A modern fantasy portfolio</span>
         </header>
 

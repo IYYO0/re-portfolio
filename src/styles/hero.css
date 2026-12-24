@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100svh - 3.75rem);
   overflow: clip;
   border-bottom: 1px solid var(--line);
   isolation: isolate;
@@ -40,7 +40,7 @@
   gap: clamp(2.5rem, 8vh, 4.5rem);
   width: 100%;
   max-width: var(--content-max);
-  min-height: 100svh;
+  min-height: calc(100svh - 3.75rem);
   margin: 0 auto;
   padding: clamp(1.25rem, 3vw, 2rem) var(--gutter) clamp(1.5rem, 3vw, 2rem);
 }
@@ -48,16 +48,7 @@
 .hero__masthead {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-4);
-}
-
-.hero__brand {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-decoration: none;
 }
 
 .hero__chapter {
@@ -181,11 +172,6 @@
   color: var(--bone);
   font-size: 0.9rem;
   line-height: 1.5;
-}
-
-.hero__echo span {
-  margin: 0 0.25rem;
-  color: var(--amber-soft);
 }
 
 .hero__checkpoint {

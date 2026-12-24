@@ -1,6 +1,11 @@
 import { useCallback } from 'react';
+import { About } from './components/About';
+import { CheckpointNav } from './components/CheckpointNav';
+import { Contact } from './components/Contact';
 import { DeathOverlay } from './components/DeathOverlay';
 import { Hero } from './components/Hero';
+import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useReturnByDeath } from './hooks/useReturnByDeath';
 
@@ -22,11 +27,18 @@ export default function App() {
 
   return (
     <>
-      <Hero
-        onTriggerDeath={triggerDeath}
-        loopCount={loopCount}
-        secretUnlocked={secretUnlocked}
-      />
+      <CheckpointNav />
+      <main>
+        <Hero
+          onTriggerDeath={triggerDeath}
+          loopCount={loopCount}
+          secretUnlocked={secretUnlocked}
+        />
+        <About />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
       <DeathOverlay phase={phase} loopCount={loopCount} />
     </>
   );
