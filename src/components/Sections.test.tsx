@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
-import { profile } from '../data/profile';
+import { profile, type Project } from '../data/profile';
+import { Projects } from './Projects';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -31,21 +32,41 @@ describe('portfolio sections', () => {
     }
   });
 
-  it('expands and collapses project details from the toggle', async () => {
-    const user = userEvent.setup();
+  it('shows a coming-soon state when no projects are published yet', () => {
     render(<App />);
 
-    const toggle = screen.getAllByRole('button', { name: /view details/i })[0];
+    if (profile.projects.length === 0) {
+      const trials = screen.getByRole('heading', { name: /trials/i }).closest('section')!;
+      expect(within(trials).getByText(/new trials are still being written/i)).toBeInTheDocument();
+      const githubLink = within(trials).getByRole('link', { name: 'GitHub' });
+      expect(githubLink.getAttribute('rel')).toContain('noopener');
+      expect(githubLink.getAttribute('rel')).toContain('noreferrer');
+    }
+  });
+
+  it('expands and collapses project details from the toggle', async () => {
+    const user = userEvent.setup();
+    const project: Project = {
+      id: 'test-project',
+      title: 'Test Project',
+      summary: 'A project used to verify the details toggle.',
+      detail: 'The hidden detail copy.',
+      tags: ['React', 'TypeScript'],
+      href: 'https://example.com/project',
+    };
+    render(<Projects projects={[project]} />);
+
+    const toggle = screen.getByRole('button', { name: /view details/i });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText(profile.projects[0].detail)).not.toBeInTheDocument();
+    expect(screen.queryByText(project.detail)).not.toBeInTheDocument();
 
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText(profile.projects[0].detail)).toBeInTheDocument();
+    expect(screen.getByText(project.detail)).toBeInTheDocument();
 
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText(profile.projects[0].detail)).not.toBeInTheDocument();
+    expect(screen.queryByText(project.detail)).not.toBeInTheDocument();
   });
 
   it('marks every new-tab link as safe', () => {

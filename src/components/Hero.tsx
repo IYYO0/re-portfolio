@@ -55,7 +55,7 @@ export function Hero({ onTriggerDeath, loopCount, secretUnlocked }: HeroProps) {
 
             <div className="hero__actions">
               <a className="btn btn--primary" href="#projects">
-                View selected work
+                {profile.projects.length > 0 ? 'View selected work' : 'See upcoming work'}
               </a>
               <a className="btn btn--ghost" href="#contact">
                 Open a channel

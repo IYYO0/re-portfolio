@@ -30,57 +30,39 @@ export interface Profile {
 }
 
 export const profile: Profile = {
-  name: 'Your Name',
-  role: 'Frontend Developer / Creative Engineer',
-  tagline: 'I build small, sharp interfaces that make people pause.',
-  bio: 'A short placeholder bio goes here. Replace it with two or three sentences about what you make, how you work, and the kind of problems you enjoy. Keep it human, specific, and free of buzzwords.',
-  location: 'Jakarta, Indonesia',
-  email: 'hello@example.com',
+  name: 'Dario',
+  role: 'AI Engineer / Student',
+  tagline: 'Lazy by design, creative by nature, always exploring.',
+  bio: "I'm Muhammad Dario Eshan — a student and AI engineer from Bekasi. I'm lazy in the efficient way: I'd rather find a clever, creative shortcut than repeat busywork, and I love exploring new ideas, tools, and ways of building along the way.",
+  location: 'Bekasi, Indonesia',
+  email: 'muhammaddarioeshan@gmail.com',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'Email', href: 'mailto:hello@example.com' },
+    { label: 'GitHub', href: 'https://github.com/IYYO0/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/mhmddryo_/' },
+    { label: 'Email', href: 'mailto:muhammaddarioeshan@gmail.com' },
   ],
-  projects: [
-    {
-      id: 'project-01',
-      title: 'Loop Archive',
-      summary: 'A compact visual journal for tracking ideas across multiple iterations.',
-      detail:
-        'Placeholder detail: explain the problem, the one decision you are proud of, and what changed after testing. Link to a live demo or repository when it is ready.',
-      tags: ['React', 'TypeScript', 'Motion', 'CSS'],
-      href: 'https://example.com/',
-    },
-    {
-      id: 'project-02',
-      title: 'Signal Field',
-      summary: 'An interactive study of focus, rhythm, and restrained feedback.',
-      detail:
-        'Placeholder detail: describe the core interaction, the constraint that shaped it, and the result that made the project worth sharing.',
-      tags: ['Canvas', 'Interaction', 'Design System'],
-    },
-    {
-      id: 'project-03',
-      title: 'Night Index',
-      summary: 'A fast, accessible reading interface for long-form technical notes.',
-      detail:
-        'Placeholder detail: share the scope, your role, and a measurable outcome such as load time, accessibility score, or completion rate.',
-      tags: ['Accessibility', 'Performance', 'Editorial UI'],
-      href: 'https://example.com/',
-    },
-  ],
+  // Add projects here when they are ready:
+  // {
+  //   id: 'project-01',
+  //   title: 'Project title',
+  //   summary: 'One-line summary of what it does.',
+  //   detail: 'The problem, your role, and the result.',
+  //   tags: ['Python', 'PyTorch'],
+  //   href: 'https://github.com/IYYO0/project',
+  // },
+  projects: [],
   skillGroups: [
     {
-      title: 'Interface Craft',
-      items: ['React', 'TypeScript', 'Semantic HTML', 'Responsive CSS', 'Accessibility'],
+      title: 'AI & Data',
+      items: ['Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy'],
     },
     {
-      title: 'Motion & Visual',
-      items: ['Framer Motion', 'Design Tokens', 'Typography', 'SVG Illustrations'],
+      title: 'Interface & Tools',
+      items: ['React', 'TypeScript', 'HTML & CSS', 'Vite', 'Git', 'Linux'],
     },
     {
-      title: 'Engineering Habits',
-      items: ['Testing', 'Performance Budgets', 'Component APIs', 'Git Workflows'],
+      title: 'Exploring',
+      items: ['LLM APIs', 'Prompt Engineering', 'Data Visualization', 'Rapid Prototyping'],
     },
   ],
 };

@@ -1,13 +1,20 @@
 import { useId, useState } from 'react';
-import { profile } from '../data/profile';
+import { profile, type Project } from '../data/profile';
 
 function safeProjectHref(href?: string): string | undefined {
   return href && href.startsWith('https://') ? href : undefined;
 }
 
-export function Projects() {
+interface ProjectsProps {
+  projects?: Project[];
+}
+
+export function Projects({ projects = profile.projects }: ProjectsProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const baseId = useId();
+  const github = profile.socials.find(
+    (social) => social.label.toLowerCase() === 'github' && social.href.startsWith('https://'),
+  );
 
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-title">
@@ -21,8 +28,31 @@ export function Projects() {
           </p>
         </div>
 
-        <div className="projects__list">
-          {profile.projects.map((project) => {
+        {projects.length === 0 ? (
+          <div className="projects__empty">
+            <p className="projects__empty-title">New trials are still being written.</p>
+            <p className="projects__empty-copy">
+              Projects are on the way. Check back soon
+              {github ? (
+                <>
+                  {' '}
+                  — or follow along on{' '}
+                  <a
+                    className="projects__empty-link"
+                    href={github.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    GitHub
+                  </a>
+                </>
+              ) : null}
+              .
+            </p>
+          </div>
+        ) : (
+          <div className="projects__list">
+          {projects.map((project) => {
             const isExpanded = expandedId === project.id;
             const detailId = `${baseId}-${project.id}`;
             const href = safeProjectHref(project.href);
@@ -76,7 +106,8 @@ export function Projects() {
               </article>
             );
           })}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
