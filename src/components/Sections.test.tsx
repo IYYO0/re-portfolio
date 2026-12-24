@@ -10,7 +10,7 @@ afterEach(() => {
 });
 
 describe('portfolio sections', () => {
-  it('renders all section headings and all placeholder projects', () => {
+  it('renders all section headings and every published project', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: /loop log/i })).toBeInTheDocument();
@@ -33,15 +33,13 @@ describe('portfolio sections', () => {
   });
 
   it('shows a coming-soon state when no projects are published yet', () => {
-    render(<App />);
+    const { container } = render(<Projects projects={[]} />);
+    const projects = within(container);
 
-    if (profile.projects.length === 0) {
-      const trials = screen.getByRole('heading', { name: /trials/i }).closest('section')!;
-      expect(within(trials).getByText(/new trials are still being written/i)).toBeInTheDocument();
-      const githubLink = within(trials).getByRole('link', { name: 'GitHub' });
-      expect(githubLink.getAttribute('rel')).toContain('noopener');
-      expect(githubLink.getAttribute('rel')).toContain('noreferrer');
-    }
+    expect(projects.getByText(/new trials are still being written/i)).toBeInTheDocument();
+    const githubLink = projects.getByRole('link', { name: 'GitHub' });
+    expect(githubLink.getAttribute('rel')).toContain('noopener');
+    expect(githubLink.getAttribute('rel')).toContain('noreferrer');
   });
 
   it('expands and collapses project details from the toggle', async () => {

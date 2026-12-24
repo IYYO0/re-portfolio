@@ -41,16 +41,27 @@ export const profile: Profile = {
     { label: 'Instagram', href: 'https://www.instagram.com/mhmddryo_/' },
     { label: 'Email', href: 'mailto:muhammaddarioeshan@gmail.com' },
   ],
-  // Add projects here when they are ready:
+  // Add more projects here when they are ready:
   // {
-  //   id: 'project-01',
+  //   id: 'project-02',
   //   title: 'Project title',
   //   summary: 'One-line summary of what it does.',
   //   detail: 'The problem, your role, and the result.',
   //   tags: ['Python', 'PyTorch'],
   //   href: 'https://github.com/IYYO0/project',
   // },
-  projects: [],
+  projects: [
+    {
+      id: 'aplikasi-turunan',
+      title: 'Aplikasi Turunan',
+      summary:
+        'KalkuLab v2 — an interactive Calculus 1 calculator for derivatives and integrals, with step-by-step solutions and live graphs.',
+      detail:
+        'A web app built with React, Vite, and Tailwind CSS. It computes derivatives, indefinite integrals, and definite integrals with KaTeX-rendered steps, interactive function plots, tangent lines, and Simpson-rule fallback when no closed form exists. Supports expression bounds like pi/2 and flags improper integrals. Source code is available on GitHub at IYYO0/aplikasi-turunan.',
+      tags: ['React', 'Vite', 'Tailwind CSS', 'KaTeX', 'JavaScript'],
+      href: 'https://aplikasi-turunan-orpin.vercel.app',
+    },
+  ],
   skillGroups: [
     {
       title: 'AI & Data',
