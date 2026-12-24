@@ -3,11 +3,14 @@ import { profile } from '../data/profile';
 export function Skills() {
   return (
     <section id="skills" className="section skills" aria-labelledby="skills-title">
-      <div className="section__inner skills__inner">
-        <div className="section__heading">
+      <div className="section__inner">
+        <div className="skills__head">
           <h2 id="skills-title" className="section__title">
             Authorities
           </h2>
+          <p className="skills__lead">
+            The tools and habits I depend on when shaping interface work.
+          </p>
         </div>
 
         <div className="skills__grid">

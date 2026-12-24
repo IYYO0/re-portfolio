@@ -8,6 +8,15 @@ function safeSocialHref(href: string): string | undefined {
   return undefined;
 }
 
+function socialHandle(href: string, isMail: boolean): string {
+  if (isMail) return profile.email;
+  try {
+    return new URL(href).hostname.replace(/^www\./, '');
+  } catch {
+    return href;
+  }
+}
+
 export function Contact() {
   const [copyState, setCopyState] = useState<CopyState>('idle');
 
@@ -99,7 +108,7 @@ export function Contact() {
                     >
                       <span>{social.label}</span>
                       <span className="contact__social-handle">
-                        {isMail ? profile.email : new URL(href).hostname.replace(/^www\./, '')}
+                        {socialHandle(href, isMail)}
                       </span>
                     </a>
                   </li>

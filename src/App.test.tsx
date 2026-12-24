@@ -5,6 +5,7 @@ import App from './App';
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe('App', () => {
@@ -42,6 +43,36 @@ describe('App', () => {
 
     expect(screen.getByText(/LOOP 04/i)).toBeInTheDocument();
     expect(screen.getByText(/MEMORY ECHO\s*\/\//i)).toBeInTheDocument();
+  });
+
+  it('keeps the loop working with instant auto scroll when reduced motion is requested', () => {
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn((query: string) => ({
+        matches: query.includes('prefers-reduced-motion'),
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    );
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    render(<App />);
+
+    const sigil = screen.getByRole('button', { name: /touch the sigil/i });
+    act(() => {
+      fireEvent.click(sigil);
+    });
+    act(() => {
+      vi.runAllTimers();
+    });
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
+    expect(screen.getByText(/LOOP 02/i)).toBeInTheDocument();
   });
 
   it('ignores rapid double clicks during an active death sequence', () => {

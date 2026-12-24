@@ -42,19 +42,15 @@ export function Hero({ onTriggerDeath, loopCount, secretUnlocked }: HeroProps) {
       </div>
 
       <div className="hero__inner">
-        <header className="hero__masthead">
-          <span className="hero__chapter">A modern fantasy portfolio</span>
-        </header>
-
         <div className="hero__grid">
           <div className="hero__copy">
-            <p className="hero__role">{profile.role}</p>
             <h1 id="hero-title" className="hero__name">
               {profile.name}
             </h1>
             <p className="hero__loop-line" key={loopCount}>
               {loopLine}
             </p>
+            <p className="hero__role">{profile.role}</p>
             <p className="hero__tagline">{profile.tagline}</p>
 
             <div className="hero__actions">
@@ -134,7 +130,6 @@ export function Hero({ onTriggerDeath, loopCount, secretUnlocked }: HeroProps) {
           <a className="hero__scroll" href="#about">
             Continue to Loop Log
           </a>
-          <span>{profile.location}</span>
         </div>
       </div>
     </section>
