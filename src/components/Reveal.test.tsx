@@ -30,17 +30,25 @@ function mockMatchMedia({ reduced, finePointer }: { reduced: boolean; finePointe
 
 class ImmediateIntersectionObserver {
   private callback: IntersectionObserverCallback;
+  private readonly reachesThreshold: boolean;
   root = null;
   rootMargin = '';
-  thresholds = [0.2];
+  thresholds: number[] = [];
 
-  constructor(callback: IntersectionObserverCallback) {
+  constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
     this.callback = callback;
+    const rawThreshold = options?.threshold ?? 0;
+    const threshold = Array.isArray(rawThreshold)
+      ? Math.min(...rawThreshold)
+      : rawThreshold;
+    this.reachesThreshold = threshold <= 0.01;
+    this.thresholds = Array.isArray(rawThreshold) ? rawThreshold : [rawThreshold];
   }
 
   observe(target: Element) {
+    if (!this.reachesThreshold) return;
     this.callback(
-      [{ isIntersecting: true, target } as IntersectionObserverEntry],
+      [{ isIntersecting: true, intersectionRatio: 0.01, target } as IntersectionObserverEntry],
       this as unknown as IntersectionObserver,
     );
   }
@@ -67,7 +75,7 @@ describe('Reveal', () => {
     expect(wrapper.style.transform).not.toContain('translate');
   });
 
-  it('reveals content once it intersects the viewport', async () => {
+  it('reveals tall content even at a tiny visible intersection ratio', async () => {
     mockMatchMedia({ reduced: false, finePointer: false });
     vi.stubGlobal('IntersectionObserver', ImmediateIntersectionObserver);
     const { container } = render(

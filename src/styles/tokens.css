@@ -33,6 +33,7 @@
 
   --content-max: 72rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  --nav-height: 3.75rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 160ms;

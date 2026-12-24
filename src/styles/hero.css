@@ -1,6 +1,7 @@
 .hero {
   position: relative;
-  min-height: calc(100svh - 3.75rem);
+  min-height: calc(100svh - var(--nav-height));
+  scroll-margin-top: var(--nav-height);
   overflow: clip;
   border-bottom: 1px solid var(--line);
   isolation: isolate;
@@ -40,7 +41,7 @@
   gap: clamp(2.5rem, 8vh, 4.5rem);
   width: 100%;
   max-width: var(--content-max);
-  min-height: calc(100svh - 3.75rem);
+  min-height: calc(100svh - var(--nav-height));
   margin: 0 auto;
   padding: clamp(1.25rem, 3vw, 2rem) var(--gutter) clamp(1.5rem, 3vw, 2rem);
 }
