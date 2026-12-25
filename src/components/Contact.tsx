@@ -122,7 +122,7 @@ export function Contact() {
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>
-          <span>Modern fantasy portfolio, built with intent.</span>
+          <span>Built loop by loop.</span>
         </footer>
       </div>
     </section>

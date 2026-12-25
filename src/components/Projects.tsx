@@ -191,7 +191,11 @@ export function Projects({ projects = profile.projects }: ProjectsProps) {
                   key={project.id}
                   className={`project${isExpanded ? ' project--open' : ''}`}
                 >
-                  <div className="project__body">
+                  <div className="project__media">
+                    <ProjectPreview project={project} href={href} />
+                  </div>
+
+                  <div className="project__info">
                     <div className="project__heading">
                       <h3 className="project__title">{project.title}</h3>
                       <p className="project__summary">{project.summary}</p>
@@ -203,36 +207,43 @@ export function Projects({ projects = profile.projects }: ProjectsProps) {
                       ))}
                     </ul>
 
-                    <ProjectPreview project={project} href={href} />
-
                     {isExpanded ? (
                       <div id={detailId} className="project__detail">
                         <p>{project.detail}</p>
                       </div>
                     ) : null}
-                  </div>
 
-                  <div className="project__side">
-                    <button
-                      type="button"
-                      className="project__toggle"
-                      aria-expanded={isExpanded}
-                      aria-controls={detailId}
-                      onClick={() => setExpandedId(isExpanded ? null : project.id)}
-                    >
-                      {isExpanded ? 'Hide details' : 'View details'}
-                    </button>
+                    <div className="project__actions">
+                      {href ? (
+                        <a
+                          className="project__link project__link--primary"
+                          href={href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                        >
+                          Open project
+                          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path
+                              d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </a>
+                      ) : null}
 
-                    {href ? (
-                      <a
-                        className="project__link"
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer noopener"
+                      <button
+                        type="button"
+                        className="project__toggle"
+                        aria-expanded={isExpanded}
+                        aria-controls={detailId}
+                        onClick={() => setExpandedId(isExpanded ? null : project.id)}
                       >
-                        Open project
-                      </a>
-                    ) : null}
+                        {isExpanded ? 'Hide details' : 'View details'}
+                      </button>
+                    </div>
                   </div>
                 </article>
               );

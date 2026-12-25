@@ -1,10 +1,13 @@
 import { useCallback, useRef } from 'react';
 import { About } from './components/About';
+import { Approach } from './components/Approach';
+import { Archive } from './components/Archive';
 import { CheckpointNav } from './components/CheckpointNav';
 import { Contact } from './components/Contact';
 import { CursorSigil } from './components/CursorSigil';
 import { DeathOverlay } from './components/DeathOverlay';
 import { Hero } from './components/Hero';
+import { Now } from './components/Now';
 import { Projects } from './components/Projects';
 import { Reveal } from './components/Reveal';
 import { Skills } from './components/Skills';
@@ -48,7 +51,16 @@ export default function App() {
           <Projects />
         </Reveal>
         <Reveal>
+          <Archive />
+        </Reveal>
+        <Reveal>
           <Skills />
+        </Reveal>
+        <Reveal>
+          <Approach />
+        </Reveal>
+        <Reveal>
+          <Now />
         </Reveal>
         <Reveal>
           <Contact />

@@ -57,7 +57,7 @@ export function usePortfolioMotion(
                 }
 
                 const leads = section.querySelectorAll<HTMLElement>(
-                  '.section__lead, .projects__lead, .skills__lead, .about__lead, .contact__lead',
+                  '.section__lead, .projects__lead, .skills__lead, .about__lead, .contact__lead, .approach__lead, .archive__lead, .now__lead',
                 );
                 if (leads.length > 0) {
                   gsap.from(leads, {
@@ -106,6 +106,21 @@ export function usePortfolioMotion(
                     ease: 'power3.out',
                     delay: 0.12,
                     stagger: 0.09,
+                    clearProps: 'visibility',
+                  });
+                }
+
+                const rows = section.querySelectorAll<HTMLElement>(
+                  '.approach__item, .archive__item, .now__item',
+                );
+                if (rows.length > 0) {
+                  gsap.from(rows, {
+                    y: 22,
+                    autoAlpha: 0,
+                    duration: 0.7,
+                    ease: 'power3.out',
+                    delay: 0.12,
+                    stagger: 0.07,
                     clearProps: 'visibility',
                   });
                 }

@@ -20,17 +20,17 @@ export function Hero({
   phase = 'idle',
 }: HeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
-  const sigilWrapRef = useRef<HTMLDivElement | null>(null);
+  const portraitWrapRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const loopLine = HERO_LOOP_LINES[Math.min(loopCount, HERO_LOOP_LINES.length - 1)];
   const loopLabel = String(loopCount + 1).padStart(2, '0');
   const status =
     loopCount === 0
-      ? 'Checkpoint zero. The loop is quiet.'
+      ? 'Loop zero. The page is at the top.'
       : secretUnlocked
         ? `Loop ${loopCount} complete. Memory echo unlocked.`
-        : `Loop ${loopCount} complete. The checkpoint remembers you.`;
+        : `Loop ${loopCount} complete. Back at the top.`;
 
   useGSAP(
     () => {
@@ -55,13 +55,13 @@ export function Hero({
           )
           .from('.hero__actions', { y: 16, autoAlpha: 0, duration: 0.55 }, '-=0.38')
           .from(
-            '.hero__checkpoint',
-            { y: 36, scale: 0.94, rotation: 1.2, autoAlpha: 0, duration: 0.95 },
+            '.hero__portrait-card',
+            { y: 36, scale: 0.95, rotation: 1, autoAlpha: 0, duration: 0.95 },
             '-=0.82',
           )
           .from(
-            '.hero__sigil-art',
-            { scale: 0.78, autoAlpha: 0, duration: 1.1, ease: 'power2.out' },
+            '.hero__portrait-img',
+            { scale: 1.16, autoAlpha: 0, duration: 1.1, ease: 'power2.out' },
             '-=0.7',
           );
 
@@ -73,32 +73,44 @@ export function Hero({
         };
 
         gsap.to('.hero__copy', { yPercent: -9, ease: 'none', scrollTrigger });
-        gsap.to('.hero__checkpoint', { yPercent: -17, ease: 'none', scrollTrigger });
+        gsap.to('.hero__portrait-card', { yPercent: -14, ease: 'none', scrollTrigger });
         gsap.to('.hero__scene', { yPercent: 12, ease: 'none', scrollTrigger });
 
-        const wrap = sigilWrapRef.current;
-        const magnet = wrap?.querySelector<HTMLElement>('.hero__sigil-magnet');
+        const wrap = portraitWrapRef.current;
+        const magnet = wrap?.querySelector<HTMLElement>('.hero__portrait-magnet');
+        const frame = wrap?.querySelector<HTMLElement>('.hero__portrait-frame');
         const finePointer =
           typeof window.matchMedia === 'function' &&
           window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-        if (!wrap || !magnet || !finePointer) return;
+        if (!wrap || !magnet || !frame || !finePointer) return;
 
         const xTo = gsap.quickTo(magnet, 'x', { duration: 0.5, ease: 'power3.out' });
         const yTo = gsap.quickTo(magnet, 'y', { duration: 0.5, ease: 'power3.out' });
-        const clamp = gsap.utils.clamp(-12, 12);
+        const clamp = gsap.utils.clamp(-9, 9);
 
         const onMove = (event: PointerEvent) => {
           const rect = wrap.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
           const relX = event.clientX - (rect.left + rect.width / 2);
           const relY = event.clientY - (rect.top + rect.height / 2);
-          xTo(clamp(relX * 0.16));
-          yTo(clamp(relY * 0.16));
+          xTo(clamp(relX * 0.12));
+          yTo(clamp(relY * 0.12));
+          frame.style.setProperty(
+            '--glare-x',
+            `${(((relX / rect.width) + 0.5) * 100).toFixed(1)}%`,
+          );
+          frame.style.setProperty(
+            '--glare-y',
+            `${(((relY / rect.height) + 0.5) * 100).toFixed(1)}%`,
+          );
         };
 
         const onLeave = () => {
           xTo(0);
           yTo(0);
+          frame.style.setProperty('--glare-x', '50%');
+          frame.style.setProperty('--glare-y', '18%');
         };
 
         wrap.addEventListener('pointermove', onMove);
@@ -175,92 +187,59 @@ export function Hero({
 
             {secretUnlocked ? (
               <p className="hero__echo">
-                MEMORY ECHO // You kept going. The loop remembers.
+                MEMORY ECHO // You kept going. The loop remembers you.
               </p>
             ) : null}
           </div>
 
-          <aside className="hero__checkpoint" aria-label="Return by Death checkpoint">
-            <div className="hero__checkpoint-head" aria-hidden="true">
-              <span className="hero__checkpoint-name">Return by Death</span>
+          <aside
+            className={`hero__portrait-card${secretUnlocked ? ' hero__portrait-card--unlocked' : ''}`}
+            aria-label="Dario's portrait"
+          >
+            <div className="hero__portrait-head">
+              <span className="hero__portrait-name">{profile.name}</span>
+              <span className="hero__portrait-loc">{profile.location}</span>
             </div>
 
-            <div className="hero__sigil-wrap" ref={sigilWrapRef}>
-              <span className="hero__sigil-burst" aria-hidden="true" />
-
-              <svg className="hero__sigil-art" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-                <g className="hero__ring hero__ring--outer">
-                  <circle
-                    cx="160"
-                    cy="160"
-                    r="148"
-                    stroke="var(--amber)"
-                    strokeOpacity="0.5"
-                    strokeDasharray="1 10"
-                    strokeLinecap="round"
-                  />
-                </g>
-                <g className="hero__ring hero__ring--mid">
-                  <circle
-                    cx="160"
-                    cy="160"
-                    r="132"
-                    stroke="var(--amber-soft)"
-                    strokeOpacity="0.32"
-                    strokeDasharray="42 14 8 14"
-                  />
-                </g>
-                <path
-                  d="M160 12l30 118 118 30-118 30-30 118-30-118L12 160l118-30z"
-                  stroke="var(--amber)"
-                  strokeOpacity="0.22"
-                />
-                <g className="hero__ring hero__ring--inner">
-                  <circle
-                    cx="160"
-                    cy="160"
-                    r="112"
-                    stroke="var(--amber-soft)"
-                    strokeOpacity="0.18"
-                  />
-                </g>
-                <path
-                  d="M160 42v34M160 244v34M42 160h34M244 160h34"
-                  stroke="var(--amber-soft)"
-                  strokeOpacity="0.6"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-              <div className="hero__sigil-magnet">
-                <button
-                  type="button"
-                  className="hero__sigil"
-                  onClick={onTriggerDeath}
-                  aria-label="Touch the sigil — return by death"
-                  aria-disabled={phase !== 'idle' ? true : undefined}
-                >
-                  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                    <path
-                      d="M32 7c13.8 0 25 11.2 25 25 0 16-25 27-25 27S7 48 7 32C7 18.2 18.2 7 32 7z"
-                      stroke="currentColor"
-                      strokeWidth="2"
+            <div className="hero__portrait-stage" ref={portraitWrapRef}>
+              <div className="hero__portrait-magnet">
+                <div className="hero__portrait-frame">
+                  <button
+                    type="button"
+                    className="hero__portrait"
+                    onClick={onTriggerDeath}
+                    aria-label="Restart the loop from the top"
+                    aria-disabled={phase !== 'idle' ? true : undefined}
+                  >
+                    <img
+                      className="hero__portrait-img"
+                      src={profile.portrait.src}
+                      alt=""
+                      width={profile.portrait.width}
+                      height={profile.portrait.height}
+                      decoding="async"
                     />
-                    <path
-                      d="M32 19v26M20 32h24"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="32" cy="32" r="5" fill="currentColor" />
-                  </svg>
-                  <span className="hero__sigil-label">Touch the sigil</span>
-                </button>
+                    <span className="hero__portrait-scan" aria-hidden="true" />
+                    <span className="hero__portrait-sweep" aria-hidden="true" />
+                    <span className="hero__portrait-caption" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none">
+                        <path
+                          d="M13 8a5 5 0 1 1-1.6-3.67M13 2.8v2.9h-2.9"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      Restart loop
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
 
             <div className="hero__counter">
-              <span className="hero__counter-caption">Checkpoint</span>
+              <span className="hero__counter-caption">Loop</span>
               <div className="hero__counter-right">
                 <span className="hero__pips" aria-hidden="true">
                   {[0, 1, 2].map((pip) => (
@@ -274,7 +253,7 @@ export function Hero({
               </div>
             </div>
 
-            <p className="hero__hint">Every reset returns you here. Three loops wake an echo.</p>
+            <p className="hero__hint">Tap the portrait to restart. Three loops wake an echo.</p>
 
             <p className="sr-only" role="status" aria-live="polite">
               {status}

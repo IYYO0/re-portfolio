@@ -6,9 +6,10 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 48%, rgba(178, 58, 46, 0.28), transparent 36rem),
-    radial-gradient(circle at 50% 50%, rgba(232, 134, 45, 0.08), transparent 22rem),
-    rgba(8, 11, 10, 0.97);
+    radial-gradient(circle at 50% 48%, rgba(23, 61, 46, 0.4), transparent 38rem),
+    radial-gradient(circle at 50% 50%, rgba(232, 134, 45, 0.12), transparent 24rem),
+    radial-gradient(circle at 50% 50%, rgba(178, 58, 46, 0.16), transparent 18rem),
+    rgba(7, 10, 9, 0.97);
   color: var(--bone);
   text-align: center;
   isolation: isolate;
@@ -72,17 +73,23 @@
   pointer-events: none;
 }
 
-.death-overlay__hand {
+.death-overlay__rings {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(40rem, 94vw);
+  width: min(44rem, 104vw);
   height: auto;
-  color: var(--crimson);
-  transform: translate(-50%, -52%);
-  opacity: 0.82;
-  filter: drop-shadow(0 0 44px rgba(178, 58, 46, 0.3));
+  aspect-ratio: 1;
+  color: var(--amber-soft);
+  transform: translate(-50%, -50%);
+  opacity: 0.7;
+  filter: drop-shadow(0 0 44px rgba(232, 134, 45, 0.2));
   pointer-events: none;
+}
+
+.death-overlay--rewinding .death-overlay__rings {
+  color: var(--crimson);
+  opacity: 0.55;
 }
 
 .death-overlay__content {
@@ -115,7 +122,9 @@
   letter-spacing: 0.015em;
   color: var(--bone);
   text-wrap: balance;
-  text-shadow: 0 0 90px rgba(178, 58, 46, 0.35);
+  text-shadow:
+    0 0 90px rgba(178, 58, 46, 0.28),
+    0 0 40px rgba(232, 134, 45, 0.18);
 }
 
 .death-overlay--dying .death-overlay__title::before,

@@ -3,6 +3,24 @@ export interface SocialLink {
   href: string;
 }
 
+export interface ApproachStep {
+  title: string;
+  body: string;
+}
+
+export interface Repository {
+  title: string;
+  description: string;
+  language: string;
+  href: string;
+  live?: string;
+}
+
+export interface FocusItem {
+  label: string;
+  value: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -31,6 +49,14 @@ export interface Profile {
   socials: SocialLink[];
   projects: Project[];
   skillGroups: SkillGroup[];
+  approach: ApproachStep[];
+  repositories: Repository[];
+  focus: FocusItem[];
+  portrait: {
+    src: string;
+    width: number;
+    height: number;
+  };
 }
 
 export const profile: Profile = {
@@ -45,6 +71,11 @@ export const profile: Profile = {
     { label: 'Instagram', href: 'https://www.instagram.com/mhmddryo_/' },
     { label: 'Email', href: 'mailto:muhammaddarioeshan@gmail.com' },
   ],
+  portrait: {
+    src: '/images/dario-portrait.webp',
+    width: 720,
+    height: 720,
+  },
   // Add more projects here when they are ready:
   // {
   //   id: 'project-02',
@@ -84,11 +115,71 @@ export const profile: Profile = {
       items: ['LLM APIs', 'Prompt Engineering', 'Data Visualization', 'Rapid Prototyping'],
     },
   ],
+  approach: [
+    {
+      title: 'Shortcut over busywork',
+      body: "I'm lazy in the efficient way: I'd rather find a clever, creative shortcut than repeat busywork.",
+    },
+    {
+      title: 'Learn by making',
+      body: 'New tools and ideas stick when I can turn them into something that actually runs.',
+    },
+    {
+      title: 'Keep it usable',
+      body: 'From a model to an interface, the point is work that people can understand and use.',
+    },
+  ],
+  repositories: [
+    {
+      title: 'Veran Horology',
+      description: 'A luxury watch landing page, built with JavaScript.',
+      language: 'JavaScript',
+      href: 'https://github.com/IYYO0/veran-horology',
+    },
+    {
+      title: 'Lunara',
+      description: 'A basic HTML and CSS website, deployed live on Vercel.',
+      language: 'HTML & CSS',
+      href: 'https://github.com/IYYO0/lunara-website',
+      live: 'https://lunara-website-eta.vercel.app',
+    },
+    {
+      title: 'First React build',
+      description: 'A first experiment with React and Tailwind CSS, deployed live.',
+      language: 'React & Tailwind',
+      href: 'https://github.com/IYYO0/webportoytslop',
+      live: 'https://webportoytslop.vercel.app',
+    },
+    {
+      title: 'Mini JavaScript Projects',
+      description: 'A collection of small JavaScript practice builds.',
+      language: 'JavaScript',
+      href: 'https://github.com/IYYO0/mini-javascript-projects',
+    },
+  ],
+  focus: [
+    {
+      label: 'Building',
+      value: 'KalkuLab v2 (Aplikasi Turunan) — a step-by-step Calculus 1 calculator.',
+    },
+    {
+      label: 'Exploring',
+      value: 'LLM APIs, prompt engineering, data visualization, and rapid prototyping.',
+    },
+    {
+      label: 'Studying',
+      value: 'AI engineering, based in Bekasi, Indonesia.',
+    },
+    {
+      label: 'Open to',
+      value: 'Conversations about AI, interfaces, and ideas worth building.',
+    },
+  ],
 };
 
 export const HERO_LOOP_LINES: string[] = [
   'For you, again and again.',
-  'Again.',
-  'Once more.',
+  'Again, from zero.',
+  'One more pass.',
   'Until it works.',
 ];

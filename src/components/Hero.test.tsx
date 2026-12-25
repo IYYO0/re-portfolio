@@ -4,28 +4,31 @@ import { describe, expect, it, vi } from 'vitest';
 import { Hero } from './Hero';
 
 describe('Hero', () => {
-  it('renders the checkpoint state and triggers death from the sigil button', () => {
+  it('renders the loop state and restarts from the portrait button', () => {
     const onTriggerDeath = vi.fn();
-    render(
+    const { container } = render(
       <Hero onTriggerDeath={onTriggerDeath} loopCount={0} secretUnlocked={false} />,
     );
 
     expect(screen.getByText(/LOOP 01/i)).toBeInTheDocument();
     expect(screen.queryByText(/MEMORY ECHO\s*\/\//i)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /touch the sigil/i }));
+    const portrait = container.querySelector('.hero__portrait-img');
+    expect(portrait).toHaveAttribute('src', '/images/dario-portrait.webp');
+
+    fireEvent.click(screen.getByRole('button', { name: /restart the loop/i }));
     expect(onTriggerDeath).toHaveBeenCalledTimes(1);
   });
 
-  it('activates the sigil from the keyboard', async () => {
+  it('activates the portrait button from the keyboard', async () => {
     const user = userEvent.setup();
     const onTriggerDeath = vi.fn();
     render(
       <Hero onTriggerDeath={onTriggerDeath} loopCount={0} secretUnlocked={false} />,
     );
 
-    const sigil = screen.getByRole('button', { name: /touch the sigil/i });
-    sigil.focus();
+    const portrait = screen.getByRole('button', { name: /restart the loop/i });
+    portrait.focus();
     await user.keyboard('{Enter}');
     expect(onTriggerDeath).toHaveBeenCalledTimes(1);
   });
@@ -36,18 +39,18 @@ describe('Hero', () => {
     expect(screen.getByText(/MEMORY ECHO\s*\/\//i)).toBeInTheDocument();
   });
 
-  it('marks the sigil as disabled while a return-by-death transition is active', () => {
+  it('marks the portrait as disabled while a rewind transition is active', () => {
     const props = {
       onTriggerDeath: vi.fn(),
       loopCount: 0,
       secretUnlocked: false,
     };
     const { rerender } = render(<Hero {...props} phase="dying" />);
-    const sigil = screen.getByRole('button', { name: /touch the sigil/i });
+    const portrait = screen.getByRole('button', { name: /restart the loop/i });
 
-    expect(sigil).toHaveAttribute('aria-disabled', 'true');
+    expect(portrait).toHaveAttribute('aria-disabled', 'true');
 
     rerender(<Hero {...props} phase="idle" />);
-    expect(sigil).not.toHaveAttribute('aria-disabled');
+    expect(portrait).not.toHaveAttribute('aria-disabled');
   });
 });

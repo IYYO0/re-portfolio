@@ -1,13 +1,25 @@
 import { useEffect, useState } from 'react';
 
-type SectionId = 'top' | 'about' | 'projects' | 'skills' | 'contact';
+type SectionId = 'top' | 'about' | 'projects' | 'archive' | 'skills' | 'approach' | 'now' | 'contact';
 
-const SECTION_IDS: SectionId[] = ['top', 'about', 'projects', 'skills', 'contact'];
+const SECTION_IDS: SectionId[] = [
+  'top',
+  'about',
+  'projects',
+  'archive',
+  'skills',
+  'approach',
+  'now',
+  'contact',
+];
 
 const links = [
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
+  { href: '#archive', label: 'Archive', secondary: true },
   { href: '#skills', label: 'Skills' },
+  { href: '#approach', label: 'Approach', secondary: true },
+  { href: '#now', label: 'Now', secondary: true },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -64,7 +76,10 @@ export function CheckpointNav() {
             const active = isActive(id);
 
             return (
-              <li key={link.href}>
+              <li
+                key={link.href}
+                className={link.secondary ? 'checkpoint-nav__item checkpoint-nav__item--secondary' : 'checkpoint-nav__item'}
+              >
                 <a
                   className={`checkpoint-nav__link${active ? ' checkpoint-nav__link--active' : ''}`}
                   href={link.href}

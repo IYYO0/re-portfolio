@@ -19,13 +19,13 @@ describe('App', () => {
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     render(<App />);
 
-    const sigil = screen.getByRole('button', { name: /touch the sigil/i });
+    const portrait = screen.getByRole('button', { name: /restart the loop/i });
 
     act(() => {
-      fireEvent.click(sigil);
+      fireEvent.click(portrait);
     });
     expect(
-      within(screen.getByRole('alert')).getByText(/RETURN BY DEATH/i),
+      within(screen.getByRole('alert')).getByText(/FROM ZERO/i),
     ).toBeInTheDocument();
 
     act(() => {
@@ -36,7 +36,7 @@ describe('App', () => {
 
     for (let i = 0; i < 2; i++) {
       act(() => {
-        fireEvent.click(sigil);
+        fireEvent.click(portrait);
       });
       act(() => {
         vi.advanceTimersByTime(1350);
@@ -65,9 +65,9 @@ describe('App', () => {
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     render(<App />);
 
-    const sigil = screen.getByRole('button', { name: /touch the sigil/i });
+    const portrait = screen.getByRole('button', { name: /restart the loop/i });
     act(() => {
-      fireEvent.click(sigil);
+      fireEvent.click(portrait);
     });
     act(() => {
       vi.runAllTimers();
@@ -82,10 +82,10 @@ describe('App', () => {
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     render(<App />);
 
-    const sigil = screen.getByRole('button', { name: /touch the sigil/i });
+    const portrait = screen.getByRole('button', { name: /restart the loop/i });
     act(() => {
-      fireEvent.click(sigil);
-      fireEvent.click(sigil);
+      fireEvent.click(portrait);
+      fireEvent.click(portrait);
     });
     act(() => {
       vi.advanceTimersByTime(1350);

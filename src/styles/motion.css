@@ -52,8 +52,22 @@
     transform: none;
   }
 
+  .hero__portrait:hover .hero__portrait-img,
+  .hero__portrait:focus-visible .hero__portrait-img {
+    transform: scale(1.015);
+  }
+
+  .hero__portrait:hover .hero__portrait-caption,
+  .hero__portrait:focus-visible .hero__portrait-caption {
+    transform: none;
+  }
+
+  .hero__portrait:hover .hero__portrait-sweep,
+  .hero__portrait:focus-visible .hero__portrait-sweep {
+    animation: none;
+  }
+
   .btn:hover,
-  .hero__sigil:hover,
   .project__toggle:hover,
   .project__link:hover,
   .contact__copy:hover {
@@ -67,7 +81,6 @@
 
 @media (hover: none) {
   .btn:hover,
-  .hero__sigil:hover,
   .project__toggle:hover,
   .project__link:hover,
   .contact__copy:hover {

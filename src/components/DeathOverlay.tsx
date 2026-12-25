@@ -32,8 +32,8 @@ export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
             0,
           )
             .from(
-              '.death-overlay__hand',
-              { scale: 1.12, rotation: -3, autoAlpha: 0, duration: 1.05, ease: 'power2.out' },
+              '.death-overlay__rings',
+              { scale: 1.12, rotation: -8, autoAlpha: 0, duration: 1.05, ease: 'power2.out' },
               0,
             )
             .from(
@@ -70,8 +70,8 @@ export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
               0,
             )
             .to(
-              '.death-overlay__hand',
-              { rotation: 2.5, scale: 1.06, duration: 0.45, ease: 'power2.in' },
+              '.death-overlay__rings',
+              { rotation: 5, scale: 1.05, duration: 0.45, ease: 'power2.in' },
               0,
             )
             .to(
@@ -118,62 +118,48 @@ export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
       <div className="death-overlay__sweep" aria-hidden="true" />
 
       <svg
-        className="death-overlay__hand"
-        viewBox="0 0 420 520"
+        className="death-overlay__rings"
+        viewBox="0 0 640 640"
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="210" cy="250" r="194" stroke="currentColor" strokeOpacity="0.16" />
+        <circle cx="320" cy="320" r="300" stroke="currentColor" strokeOpacity="0.16" />
         <circle
-          cx="210"
-          cy="250"
-          r="168"
+          cx="320"
+          cy="320"
+          r="264"
           stroke="currentColor"
-          strokeOpacity="0.22"
-          strokeDasharray="2 10"
+          strokeOpacity="0.3"
+          strokeDasharray="2 12"
         />
         <circle
-          cx="210"
-          cy="250"
-          r="132"
+          cx="320"
+          cy="320"
+          r="214"
           stroke="currentColor"
-          strokeOpacity="0.32"
-          strokeDasharray="3 9"
+          strokeOpacity="0.26"
+          strokeDasharray="64 22 12 22"
         />
+        <circle cx="320" cy="320" r="150" stroke="currentColor" strokeOpacity="0.16" />
         <path
-          d="M210 20v46M210 434v46M-8 250h46M372 250h46M70 110l32 32M318 358l32 32M350 110l-32 32M102 358l-32 32"
+          d="M320 20v44M320 576v44M20 320h44M576 320h44M108 108l31 31M501 501l31 31M532 108l-31 31M139 501l-31 31"
           stroke="currentColor"
           strokeOpacity="0.4"
           strokeLinecap="round"
         />
         <path
-          d="M183 350V222c0-11 7-19 17-19s17 8 17 19v-52c0-11 7-19 17-19s17 8 17 19v58c6-14 17-22 28-17 11 5 13 18 8 31l-27 71c-9 25-30 45-66 45-43 0-74-30-74-78v-42c0-11 7-19 17-19s17 8 17 19v38"
+          d="M320 64l16 240 240 16-240 16-16 240-16-240-240-16 240-16z"
           stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <circle cx="210" cy="250" r="88" stroke="currentColor" strokeOpacity="0.14" />
-        <circle
-          cx="210"
-          cy="250"
-          r="58"
-          stroke="currentColor"
-          strokeOpacity="0.3"
-          strokeDasharray="1 6"
-          strokeLinecap="round"
+          strokeOpacity="0.14"
         />
       </svg>
 
       <div className="death-overlay__content">
-        <p className="death-overlay__kicker">
-          {isDying ? 'The world stops' : 'Checkpoint restored'}
+        <p className="death-overlay__kicker">{isDying ? 'Rewinding' : 'One more pass'}</p>
+        <p className="death-overlay__title" data-text="FROM ZERO.">
+          FROM ZERO.
         </p>
-        <p className="death-overlay__title" data-text="RETURN BY DEATH">
-          RETURN BY DEATH
-        </p>
-        <p className="death-overlay__meta">
-          {isDying ? 'Rewinding the moment' : 'Returning to the beginning'}
-        </p>
+        <p className="death-overlay__meta">Back to the top</p>
       </div>
 
       <span className="death-overlay__loop" aria-hidden="true">
