@@ -10,6 +10,10 @@ export interface Project {
   detail: string;
   tags: string[];
   href?: string;
+  preview?: {
+    src: string;
+    alt: string;
+  };
 }
 
 export interface SkillGroup {
@@ -60,6 +64,10 @@ export const profile: Profile = {
         'A web app built with React, Vite, and Tailwind CSS. It computes derivatives, indefinite integrals, and definite integrals with KaTeX-rendered steps, interactive function plots, tangent lines, and Simpson-rule fallback when no closed form exists. Supports expression bounds like pi/2 and flags improper integrals. Source code is available on GitHub at IYYO0/aplikasi-turunan.',
       tags: ['React', 'Vite', 'Tailwind CSS', 'KaTeX', 'JavaScript'],
       href: 'https://aplikasi-turunan-orpin.vercel.app',
+      preview: {
+        src: '/projects/aplikasi-turunan.webp',
+        alt: 'KalkuLab web app showing the derivative module, quick examples, function input, and the calculate action.',
+      },
     },
   ],
   skillGroups: [

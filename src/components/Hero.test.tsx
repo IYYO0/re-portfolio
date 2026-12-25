@@ -35,4 +35,19 @@ describe('Hero', () => {
     expect(screen.getByText(/LOOP 04/i)).toBeInTheDocument();
     expect(screen.getByText(/MEMORY ECHO\s*\/\//i)).toBeInTheDocument();
   });
+
+  it('marks the sigil as disabled while a return-by-death transition is active', () => {
+    const props = {
+      onTriggerDeath: vi.fn(),
+      loopCount: 0,
+      secretUnlocked: false,
+    };
+    const { rerender } = render(<Hero {...props} phase="dying" />);
+    const sigil = screen.getByRole('button', { name: /touch the sigil/i });
+
+    expect(sigil).toHaveAttribute('aria-disabled', 'true');
+
+    rerender(<Hero {...props} phase="idle" />);
+    expect(sigil).not.toHaveAttribute('aria-disabled');
+  });
 });

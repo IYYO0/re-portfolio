@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import { About } from './components/About';
 import { CheckpointNav } from './components/CheckpointNav';
 import { Contact } from './components/Contact';
@@ -8,11 +8,15 @@ import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
 import { Reveal } from './components/Reveal';
 import { Skills } from './components/Skills';
+import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useReturnByDeath } from './hooks/useReturnByDeath';
 
 export default function App() {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const scopeRef = useRef<HTMLDivElement | null>(null);
+
+  usePortfolioMotion(scopeRef, prefersReducedMotion);
 
   const handleCheckpoint = useCallback(() => {
     window.scrollTo({
@@ -28,13 +32,14 @@ export default function App() {
   });
 
   return (
-    <>
+    <div className="site" ref={scopeRef}>
       <CheckpointNav />
       <main>
         <Hero
           onTriggerDeath={triggerDeath}
           loopCount={loopCount}
           secretUnlocked={secretUnlocked}
+          phase={phase}
         />
         <Reveal>
           <About />
@@ -51,6 +56,6 @@ export default function App() {
       </main>
       <CursorSigil />
       <DeathOverlay phase={phase} loopCount={loopCount} />
-    </>
+    </div>
   );
 }

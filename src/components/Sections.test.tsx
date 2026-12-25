@@ -23,6 +23,16 @@ describe('portfolio sections', () => {
     }
   });
 
+  it('shows the real project preview image when provided', () => {
+    render(<App />);
+
+    const preview = screen.getByRole('img', { name: /kalkulab web app/i });
+    expect(preview).toHaveAttribute('src', '/projects/aplikasi-turunan.webp');
+    expect(preview).toHaveAttribute('width', '1920');
+    expect(preview).toHaveAttribute('height', '1200');
+    expect(preview).toHaveAttribute('loading', 'lazy');
+  });
+
   it('renders checkpoint navigation with anchors for every section', () => {
     render(<App />);
 

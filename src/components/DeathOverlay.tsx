@@ -1,4 +1,8 @@
+import { useRef } from 'react';
 import type { LoopPhase } from '../hooks/useReturnByDeath';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { canUseVisualMotion } from '../lib/env';
+import { gsap, useGSAP } from '../lib/gsap';
 
 interface DeathOverlayProps {
   phase: LoopPhase;
@@ -6,6 +10,95 @@ interface DeathOverlayProps {
 }
 
 export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  useGSAP(
+    () => {
+      if (phase === 'idle' || prefersReducedMotion || !canUseVisualMotion()) return;
+      const overlay = overlayRef.current;
+      if (!overlay) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        if (phase === 'dying') {
+          tl.fromTo(
+            overlay,
+            { autoAlpha: 0.25 },
+            { autoAlpha: 1, duration: 0.18, ease: 'power1.out' },
+            0,
+          )
+            .from(
+              '.death-overlay__hand',
+              { scale: 1.12, rotation: -3, autoAlpha: 0, duration: 1.05, ease: 'power2.out' },
+              0,
+            )
+            .from(
+              '.death-overlay__title',
+              { yPercent: 16, scale: 0.94, autoAlpha: 0, duration: 0.55, ease: 'expo.out' },
+              0.08,
+            )
+            .from(
+              ['.death-overlay__kicker', '.death-overlay__meta'],
+              { y: 12, autoAlpha: 0, duration: 0.4, stagger: 0.06 },
+              0.16,
+            )
+            .from(
+              '.death-overlay__bar',
+              { scaleY: 0, duration: 0.5, ease: 'power3.inOut', stagger: 0.05 },
+              0,
+            )
+            .fromTo(
+              '.death-overlay__sweep',
+              { xPercent: -130, autoAlpha: 0 },
+              { xPercent: 130, autoAlpha: 0.8, duration: 0.85, ease: 'power2.inOut' },
+              0.08,
+            )
+            .from(
+              '.death-overlay__loop',
+              { autoAlpha: 0, x: 18, duration: 0.4 },
+              0.2,
+            );
+        } else {
+          tl.to(overlay, { autoAlpha: 0.94, duration: 0.36, ease: 'power1.out' }, 0)
+            .to(
+              '.death-overlay__title',
+              { scale: 1.06, color: '#f4b25a', duration: 0.45, ease: 'power2.out' },
+              0,
+            )
+            .to(
+              '.death-overlay__hand',
+              { rotation: 2.5, scale: 1.06, duration: 0.45, ease: 'power2.in' },
+              0,
+            )
+            .to(
+              ['.death-overlay__kicker', '.death-overlay__meta', '.death-overlay__loop'],
+              { autoAlpha: 0, duration: 0.24 },
+              0,
+            )
+            .fromTo(
+              '.death-overlay__sweep',
+              { xPercent: 130, autoAlpha: 0 },
+              { xPercent: -130, autoAlpha: 0.55, duration: 0.45, ease: 'power2.in' },
+              0,
+            );
+        }
+
+        return () => tl.kill();
+      });
+
+      return () => mm.revert();
+    },
+    {
+      scope: overlayRef,
+      dependencies: [phase, prefersReducedMotion],
+      revertOnUpdate: true,
+    },
+  );
+
   if (phase === 'idle') return null;
 
   const isDying = phase === 'dying';
@@ -13,12 +106,16 @@ export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
 
   return (
     <div
+      ref={overlayRef}
       className={`death-overlay death-overlay--${phase}`}
       role="alert"
       aria-live="assertive"
       aria-atomic="true"
     >
       <div className="death-overlay__veil" aria-hidden="true" />
+      <div className="death-overlay__bar death-overlay__bar--top" aria-hidden="true" />
+      <div className="death-overlay__bar death-overlay__bar--bottom" aria-hidden="true" />
+      <div className="death-overlay__sweep" aria-hidden="true" />
 
       <svg
         className="death-overlay__hand"
@@ -26,12 +123,27 @@ export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="210" cy="250" r="168" stroke="currentColor" strokeOpacity="0.18" />
-        <circle cx="210" cy="250" r="132" stroke="currentColor" strokeOpacity="0.28" strokeDasharray="3 9" />
-        <path
-          d="M210 38v54M210 408v54M12 250h54M354 250h54M70 110l38 38M312 352l38 38M350 110l-38 38M108 352l-38 38"
+        <circle cx="210" cy="250" r="194" stroke="currentColor" strokeOpacity="0.16" />
+        <circle
+          cx="210"
+          cy="250"
+          r="168"
           stroke="currentColor"
-          strokeOpacity="0.35"
+          strokeOpacity="0.22"
+          strokeDasharray="2 10"
+        />
+        <circle
+          cx="210"
+          cy="250"
+          r="132"
+          stroke="currentColor"
+          strokeOpacity="0.32"
+          strokeDasharray="3 9"
+        />
+        <path
+          d="M210 20v46M210 434v46M-8 250h46M372 250h46M70 110l32 32M318 358l32 32M350 110l-32 32M102 358l-32 32"
+          stroke="currentColor"
+          strokeOpacity="0.4"
           strokeLinecap="round"
         />
         <path
@@ -40,7 +152,16 @@ export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
           strokeWidth="2"
           strokeLinejoin="round"
         />
-        <circle cx="210" cy="250" r="88" stroke="currentColor" strokeOpacity="0.12" />
+        <circle cx="210" cy="250" r="88" stroke="currentColor" strokeOpacity="0.14" />
+        <circle
+          cx="210"
+          cy="250"
+          r="58"
+          stroke="currentColor"
+          strokeOpacity="0.3"
+          strokeDasharray="1 6"
+          strokeLinecap="round"
+        />
       </svg>
 
       <div className="death-overlay__content">

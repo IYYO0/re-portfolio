@@ -5,9 +5,11 @@ export function Skills() {
     <section id="skills" className="section skills" aria-labelledby="skills-title">
       <div className="section__inner">
         <div className="skills__head">
-          <h2 id="skills-title" className="section__title">
-            Authorities
-          </h2>
+          <div className="section__heading">
+            <h2 id="skills-title" className="section__title">
+              Authorities
+            </h2>
+          </div>
           <p className="skills__lead">
             The tools and habits I depend on when shaping interface work.
           </p>

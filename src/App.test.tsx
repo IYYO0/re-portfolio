@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
@@ -24,7 +24,9 @@ describe('App', () => {
     act(() => {
       fireEvent.click(sigil);
     });
-    expect(screen.getByText(/RETURN BY DEATH/i)).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('alert')).getByText(/RETURN BY DEATH/i),
+    ).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(1350);
