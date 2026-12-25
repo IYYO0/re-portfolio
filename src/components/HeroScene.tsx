@@ -99,8 +99,8 @@ const backgroundFragment = /* glsl */ `
     vec2 focusDelta = q - focus;
     float dFocus = length(focusDelta * vec2(0.9, 1.25));
     float warmHaze = exp(-dFocus * 2.4) * (0.4 + 0.6 * n2);
-    col += amber * warmHaze * (0.16 + 0.05 * uLoop);
-    col += amberSoft * pow(warmHaze, 2.2) * 0.12;
+    col += amber * warmHaze * (0.16 + 0.12 * uLoop);
+    col += amberSoft * pow(warmHaze, 2.2) * (0.12 + 0.04 * uLoop);
 
     // Thin annular echoes that breathe around the artifact.
     float ang = atan(focusDelta.y, focusDelta.x);
@@ -116,7 +116,8 @@ const backgroundFragment = /* glsl */ `
       rings += line * (0.25 + 0.75 * dash) * (0.55 - fi * 0.12);
     }
     float ringFade = 1.0 - smoothstep(0.1, 0.62, radius);
-    col += amberSoft * rings * (0.24 + 0.07 * uLoop) * ringFade;
+    col += amberSoft * rings * (0.24 + 0.12 * uLoop) * ringFade;
+    col = mix(col, col + amber * 0.028, uLoop);
 
     // Drifting embers built from scattered cells.
     vec2 cells = q * 5.2;

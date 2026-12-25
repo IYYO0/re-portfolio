@@ -333,19 +333,218 @@
   letter-spacing: 0.02em;
 }
 
+.project__preview-stage {
+  max-width: 48rem;
+  margin-top: clamp(1.4rem, 3.2vw, 2rem);
+  perspective: 1100px;
+}
+
+.project__window {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: #0c1110;
+  overflow: hidden;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(241, 233, 216, 0.04);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.project__window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: radial-gradient(
+    24rem circle at var(--glare-x, 50%) var(--glare-y, 0%),
+    rgba(244, 178, 90, 0.16),
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.project__window:hover,
+.project__window:focus-within {
+  border-color: rgba(244, 178, 90, 0.4);
+  box-shadow:
+    0 36px 96px rgba(0, 0, 0, 0.58),
+    0 0 60px rgba(232, 134, 45, 0.1);
+}
+
+.project__window:hover::after,
+.project__window:focus-within::after {
+  opacity: 1;
+}
+
+.project__window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(20, 32, 27, 0.96), rgba(12, 17, 15, 0.96));
+}
+
+.project__window-dots {
+  display: inline-flex;
+  flex: none;
+  gap: 0.3rem;
+}
+
+.project__window-dots span {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--forest-mid);
+  opacity: 0.75;
+}
+
+.project__window-dots span:first-child {
+  background: var(--crimson);
+}
+
+.project__window-dots span:nth-child(2) {
+  background: var(--amber);
+}
+
+.project__window-url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.16rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(10, 13, 12, 0.55);
+  color: var(--mist);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project__window-live {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--amber-soft);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.project__window-live::before {
+  content: '';
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(232, 134, 45, 0.8);
+}
+
+.project__shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project__shot:focus-visible {
+  outline: 2px solid var(--amber-soft);
+  outline-offset: -3px;
+}
+
 .project__preview {
   display: block;
   width: 100%;
-  max-width: 46rem;
   height: auto;
   aspect-ratio: 16 / 10;
-  margin-top: clamp(1.25rem, 3vw, 1.75rem);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
   background: var(--surface);
   object-fit: cover;
   object-position: top center;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+  filter: brightness(0.9) saturate(0.86) contrast(1.02);
+  transform: scale(1.004);
+  transition:
+    filter 620ms var(--ease-out),
+    transform 900ms var(--ease-out);
+}
+
+.project__window:hover .project__preview,
+.project__window:focus-within .project__preview {
+  filter: brightness(1) saturate(1) contrast(1);
+  transform: scale(1.014);
+}
+
+.project__shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 13, 12, 0.1) 0%,
+    transparent 28%,
+    transparent 58%,
+    rgba(10, 13, 12, 0.78) 100%
+  );
+  pointer-events: none;
+  transition: opacity 500ms var(--ease-out);
+}
+
+.project__window:hover .project__shot::after,
+.project__window:focus-within .project__shot::after {
+  opacity: 0.6;
+}
+
+.project__shot-cta {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.8rem;
+  border: 1px solid rgba(244, 178, 90, 0.45);
+  border-radius: var(--radius-pill);
+  background: rgba(10, 13, 12, 0.74);
+  backdrop-filter: blur(10px);
+  color: var(--bone);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.project__shot-cta svg {
+  width: 0.78rem;
+  height: 0.78rem;
+}
+
+.project__shot:hover .project__shot-cta,
+.project__shot:focus-visible .project__shot-cta {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--ink);
+  transform: translateY(-2px);
 }
 
 .project__detail {

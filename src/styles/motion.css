@@ -47,6 +47,11 @@
     animation: none;
   }
 
+  .project__preview,
+  .project__shot-cta {
+    transform: none;
+  }
+
   .btn:hover,
   .hero__sigil:hover,
   .project__toggle:hover,

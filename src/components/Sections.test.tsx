@@ -31,6 +31,9 @@ describe('portfolio sections', () => {
     expect(preview).toHaveAttribute('width', '1920');
     expect(preview).toHaveAttribute('height', '1200');
     expect(preview).toHaveAttribute('loading', 'lazy');
+    expect(
+      screen.getByRole('link', { name: /open aplikasi turunan live app/i }),
+    ).toHaveAttribute('href', 'https://aplikasi-turunan-orpin.vercel.app');
   });
 
   it('renders checkpoint navigation with anchors for every section', () => {
