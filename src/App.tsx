@@ -5,6 +5,7 @@ import { CheckpointNav } from './components/CheckpointNav';
 import { Contact } from './components/Contact';
 import { CursorSigil } from './components/CursorSigil';
 import { DeathOverlay } from './components/DeathOverlay';
+import { GitHubActivity } from './components/GitHubActivity';
 import { Hero } from './components/Hero';
 import { Now } from './components/Now';
 import { Projects } from './components/Projects';
@@ -48,6 +49,9 @@ export default function App() {
         </Reveal>
         <Reveal>
           <Projects />
+        </Reveal>
+        <Reveal>
+          <GitHubActivity />
         </Reveal>
         <Reveal>
           <Skills />

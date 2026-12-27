@@ -68,11 +68,52 @@
   box-shadow: 0 0 0 4px rgba(245, 158, 71, 0.22);
 }
 
+.checkpoint-nav__controls {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.55rem, 1.6vw, 0.9rem);
+  min-width: 0;
+}
+
 .checkpoint-nav__links {
   display: flex;
   align-items: center;
   gap: clamp(0.75rem, 2.2vw, 1.5rem);
   min-width: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--paper-soft);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.theme-toggle svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.theme-toggle:hover {
+  border-color: var(--orange-deep);
+  background: rgba(245, 158, 71, 0.1);
+  color: var(--orange-deep);
+  transform: translateY(-1px);
 }
 
 .checkpoint-nav__link {

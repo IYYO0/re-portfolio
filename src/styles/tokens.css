@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   /* Palette measured from the Subaru Natsuki reference image. */
   --paper: #fbf8f3;
   --paper-soft: #fffdf9;
@@ -51,4 +52,31 @@
   --shadow-soft: 0 12px 32px rgba(50, 48, 48, 0.08);
   --shadow-lift: 0 24px 54px rgba(50, 48, 48, 0.13);
   --focus-ring: 2px solid var(--orange-deep);
+}
+
+/* Dark theme palette derived from the GitHub contribution card reference. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0f0f0f;
+  --paper-soft: #161616;
+  --paper-deep: #1f1f1f;
+  --cream: #1f1f1f;
+  --blush: #474747;
+  --blush-soft: #2e2e2e;
+  --ink: #f0f0f0;
+  --ink-soft: #c7c7c7;
+  --muted: #9e9e9e;
+  --line: #2e2e2e;
+  --line-strong: #474747;
+  --orange: #f0f0f0;
+  --orange-deep: #f0f0f0;
+  --orange-soft: #acacac;
+  --forest: #acacac;
+  --forest-deep: #d8d8d8;
+  --brown: #acacac;
+
+  --surface: var(--paper-soft);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 24px 54px rgba(0, 0, 0, 0.55);
+  --focus-ring: 2px solid #f0f0f0;
 }

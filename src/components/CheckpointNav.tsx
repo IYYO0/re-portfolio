@@ -1,11 +1,21 @@
 import { useEffect, useState } from 'react';
+import { ThemeToggle } from './ThemeToggle';
 
-type SectionId = 'top' | 'about' | 'projects' | 'skills' | 'approach' | 'now' | 'contact';
+type SectionId =
+  | 'top'
+  | 'about'
+  | 'projects'
+  | 'activity'
+  | 'skills'
+  | 'approach'
+  | 'now'
+  | 'contact';
 
 const SECTION_IDS: SectionId[] = [
   'top',
   'about',
   'projects',
+  'activity',
   'skills',
   'approach',
   'now',
@@ -15,6 +25,7 @@ const SECTION_IDS: SectionId[] = [
 const links = [
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
+  { href: '#activity', label: 'Activity' },
   { href: '#skills', label: 'Skills' },
   { href: '#approach', label: 'Approach', secondary: true },
   { href: '#now', label: 'Now', secondary: true },
@@ -68,27 +79,30 @@ export function CheckpointNav() {
           <span className="checkpoint-nav__brand-mark" aria-hidden="true" />
           Re:Portfolio
         </a>
-        <ul className="checkpoint-nav__links">
-          {links.map((link) => {
-            const id = link.href.slice(1) as SectionId;
-            const active = isActive(id);
+        <div className="checkpoint-nav__controls">
+          <ul className="checkpoint-nav__links">
+            {links.map((link) => {
+              const id = link.href.slice(1) as SectionId;
+              const active = isActive(id);
 
-            return (
-              <li
-                key={link.href}
-                className={link.secondary ? 'checkpoint-nav__item checkpoint-nav__item--secondary' : 'checkpoint-nav__item'}
-              >
-                <a
-                  className={`checkpoint-nav__link${active ? ' checkpoint-nav__link--active' : ''}`}
-                  href={link.href}
-                  aria-current={active ? 'location' : undefined}
+              return (
+                <li
+                  key={link.href}
+                  className={link.secondary ? 'checkpoint-nav__item checkpoint-nav__item--secondary' : 'checkpoint-nav__item'}
                 >
-                  {link.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+                  <a
+                    className={`checkpoint-nav__link${active ? ' checkpoint-nav__link--active' : ''}`}
+                    href={link.href}
+                    aria-current={active ? 'location' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <ThemeToggle />
+        </div>
       </div>
     </nav>
   );
