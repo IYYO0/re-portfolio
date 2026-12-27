@@ -36,7 +36,7 @@ function renderNavWithSections() {
     <>
       <CheckpointNav />
       <main>
-        {['top', 'about', 'projects', 'archive', 'skills', 'approach', 'now', 'contact'].map((id) => (
+        {['top', 'about', 'projects', 'skills', 'approach', 'now', 'contact'].map((id) => (
           <section key={id} id={id}>
             {id}
           </section>
@@ -60,7 +60,6 @@ describe('CheckpointNav', () => {
       'top',
       'about',
       'projects',
-      'archive',
       'skills',
       'approach',
       'now',

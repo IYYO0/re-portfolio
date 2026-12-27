@@ -57,7 +57,7 @@ export function usePortfolioMotion(
                 }
 
                 const leads = section.querySelectorAll<HTMLElement>(
-                  '.section__lead, .projects__lead, .skills__lead, .about__lead, .contact__lead, .approach__lead, .archive__lead, .now__lead',
+                  '.section__lead, .projects__lead, .skills__lead, .about__lead, .contact__lead, .approach__lead, .now__lead',
                 );
                 if (leads.length > 0) {
                   gsap.from(leads, {
@@ -111,7 +111,7 @@ export function usePortfolioMotion(
                 }
 
                 const rows = section.querySelectorAll<HTMLElement>(
-                  '.approach__item, .archive__item, .now__item',
+                  '.approach__item, .now__item',
                 );
                 if (rows.length > 0) {
                   gsap.from(rows, {

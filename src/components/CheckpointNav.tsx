@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 
-type SectionId = 'top' | 'about' | 'projects' | 'archive' | 'skills' | 'approach' | 'now' | 'contact';
+type SectionId = 'top' | 'about' | 'projects' | 'skills' | 'approach' | 'now' | 'contact';
 
 const SECTION_IDS: SectionId[] = [
   'top',
   'about',
   'projects',
-  'archive',
   'skills',
   'approach',
   'now',
@@ -16,7 +15,6 @@ const SECTION_IDS: SectionId[] = [
 const links = [
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
-  { href: '#archive', label: 'Archive', secondary: true },
   { href: '#skills', label: 'Skills' },
   { href: '#approach', label: 'Approach', secondary: true },
   { href: '#now', label: 'Now', secondary: true },

@@ -15,7 +15,7 @@ describe('portfolio sections', () => {
 
     expect(screen.getByRole('heading', { name: /loop log/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /trials/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /archive/i })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /archive/i })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /authorities/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /how i work/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /^now$/i })).toBeInTheDocument();
@@ -39,21 +39,11 @@ describe('portfolio sections', () => {
     ).toHaveAttribute('href', 'https://aplikasi-turunan-orpin.vercel.app');
   });
 
-  it('lists real repositories in the archive with safe links', () => {
-    render(<App />);
-
-    for (const repo of profile.repositories) {
-      expect(screen.getByRole('heading', { name: repo.title })).toBeInTheDocument();
-      const link = screen.getByRole('link', { name: repo.title });
-      expect(link).toHaveAttribute('href', repo.href);
-    }
-  });
-
   it('renders checkpoint navigation with anchors for every section', () => {
     render(<App />);
 
     expect(screen.getByRole('navigation', { name: /checkpoint navigation/i })).toBeInTheDocument();
-    for (const id of ['about', 'projects', 'archive', 'skills', 'approach', 'now', 'contact']) {
+    for (const id of ['about', 'projects', 'skills', 'approach', 'now', 'contact']) {
       expect(document.querySelector(`a[href="#${id}"]`)).toBeTruthy();
     }
   });

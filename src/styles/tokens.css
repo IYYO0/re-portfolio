@@ -1,20 +1,27 @@
 :root {
-  --ink: #0a0d0c;
-  --forest: #173d2e;
-  --forest-mid: #2e6b4f;
-  --amber: #e8862d;
-  --amber-soft: #f4b25a;
-  --bone: #f1e9d8;
-  --mist: #9fb2a7;
-  --crimson: #b23a2e;
+  /* Palette measured from the Subaru Natsuki reference image. */
+  --paper: #fbf8f3;
+  --paper-soft: #fffdf9;
+  --paper-deep: #f5eee4;
+  --cream: #f9e4cb;
+  --blush: #dab399;
+  --blush-soft: #f2dccb;
+  --ink: #323030;
+  --ink-soft: #4b4542;
+  --muted: #786c64;
+  --line: #e8ded2;
+  --line-strong: #d7c8b9;
+  --orange: #f59e47;
+  --orange-deep: #a84f13;
+  --orange-soft: #ffd39f;
+  --forest: #476e55;
+  --forest-deep: #33523e;
+  --brown: #663f26;
 
-  --surface: #0f1513;
-  --surface-raised: #14201b;
-  --line: rgba(241, 233, 216, 0.14);
-  --line-strong: rgba(241, 233, 216, 0.28);
-
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --surface: var(--paper-soft);
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -26,20 +33,22 @@
   --space-8: 4rem;
   --space-9: 6rem;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.4rem;
   --radius-pill: 999px;
 
-  --content-max: 72rem;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --content-max: 46rem;
+  --gutter: clamp(1.25rem, 5vw, 2rem);
   --nav-height: 3.75rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 160ms;
-  --dur-base: 280ms;
-  --dur-slow: 620ms;
+  --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 700ms;
 
-  --shadow-deep: 0 24px 80px rgba(0, 0, 0, 0.45);
-  --focus-ring: 0 0 0 2px var(--ink), 0 0 0 4px var(--amber-soft);
+  --shadow-soft: 0 12px 32px rgba(50, 48, 48, 0.08);
+  --shadow-lift: 0 24px 54px rgba(50, 48, 48, 0.13);
+  --focus-ring: 2px solid var(--orange-deep);
 }

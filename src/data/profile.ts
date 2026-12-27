@@ -8,14 +8,6 @@ export interface ApproachStep {
   body: string;
 }
 
-export interface Repository {
-  title: string;
-  description: string;
-  language: string;
-  href: string;
-  live?: string;
-}
-
 export interface FocusItem {
   label: string;
   value: string;
@@ -50,7 +42,6 @@ export interface Profile {
   projects: Project[];
   skillGroups: SkillGroup[];
   approach: ApproachStep[];
-  repositories: Repository[];
   focus: FocusItem[];
   portrait: {
     src: string;
@@ -127,34 +118,6 @@ export const profile: Profile = {
     {
       title: 'Keep it usable',
       body: 'From a model to an interface, the point is work that people can understand and use.',
-    },
-  ],
-  repositories: [
-    {
-      title: 'Veran Horology',
-      description: 'A luxury watch landing page, built with JavaScript.',
-      language: 'JavaScript',
-      href: 'https://github.com/IYYO0/veran-horology',
-    },
-    {
-      title: 'Lunara',
-      description: 'A basic HTML and CSS website, deployed live on Vercel.',
-      language: 'HTML & CSS',
-      href: 'https://github.com/IYYO0/lunara-website',
-      live: 'https://lunara-website-eta.vercel.app',
-    },
-    {
-      title: 'First React build',
-      description: 'A first experiment with React and Tailwind CSS, deployed live.',
-      language: 'React & Tailwind',
-      href: 'https://github.com/IYYO0/webportoytslop',
-      live: 'https://webportoytslop.vercel.app',
-    },
-    {
-      title: 'Mini JavaScript Projects',
-      description: 'A collection of small JavaScript practice builds.',
-      language: 'JavaScript',
-      href: 'https://github.com/IYYO0/mini-javascript-projects',
     },
   ],
   focus: [

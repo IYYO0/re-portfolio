@@ -14,9 +14,6 @@ describe('profile data', () => {
     expect(profile.portrait.src).toMatch(/^\/images\//);
     expect(profile.approach.length).toBeGreaterThanOrEqual(3);
     expect(profile.focus.length).toBeGreaterThanOrEqual(3);
-    expect(
-      profile.repositories.every((repo) => repo.title && repo.description && repo.href.startsWith('https://')),
-    ).toBe(true);
   });
 
   it('has a hero line for at least 4 loop states', () => {

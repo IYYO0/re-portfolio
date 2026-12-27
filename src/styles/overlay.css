@@ -6,11 +6,10 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 48%, rgba(23, 61, 46, 0.4), transparent 38rem),
-    radial-gradient(circle at 50% 50%, rgba(232, 134, 45, 0.12), transparent 24rem),
-    radial-gradient(circle at 50% 50%, rgba(178, 58, 46, 0.16), transparent 18rem),
-    rgba(7, 10, 9, 0.97);
-  color: var(--bone);
+    radial-gradient(circle at 50% 48%, rgba(71, 110, 85, 0.36), transparent 34rem),
+    radial-gradient(circle at 50% 50%, rgba(245, 158, 71, 0.14), transparent 24rem),
+    var(--ink);
+  color: var(--paper);
   text-align: center;
   isolation: isolate;
 }
@@ -22,13 +21,13 @@
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(241, 233, 216, 0.045) 0,
-      rgba(241, 233, 216, 0.045) 1px,
+      rgba(251, 248, 243, 0.045) 0,
+      rgba(251, 248, 243, 0.045) 1px,
       transparent 1px,
       transparent 4px
     ),
-    radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
-  opacity: 0.9;
+    radial-gradient(circle at 50% 50%, transparent 42%, rgba(26, 24, 24, 0.55) 100%);
+  opacity: 0.85;
   pointer-events: none;
 }
 
@@ -38,20 +37,20 @@
   left: 0;
   z-index: 2;
   height: clamp(1.1rem, 5vh, 3.5rem);
-  background: #040605;
+  background: #242222;
   pointer-events: none;
 }
 
 .death-overlay__bar--top {
   top: 0;
   transform-origin: top;
-  border-bottom: 1px solid rgba(241, 233, 216, 0.06);
+  border-bottom: 1px solid rgba(251, 248, 243, 0.07);
 }
 
 .death-overlay__bar--bottom {
   bottom: 0;
   transform-origin: bottom;
-  border-top: 1px solid rgba(241, 233, 216, 0.06);
+  border-top: 1px solid rgba(251, 248, 243, 0.07);
 }
 
 .death-overlay__sweep {
@@ -64,8 +63,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(244, 178, 90, 0.14),
-    rgba(255, 255, 255, 0.1),
+    rgba(245, 158, 71, 0.16),
+    rgba(255, 253, 249, 0.12),
     transparent
   );
   filter: blur(10px);
@@ -80,16 +79,16 @@
   width: min(44rem, 104vw);
   height: auto;
   aspect-ratio: 1;
-  color: var(--amber-soft);
+  color: var(--orange-soft);
   transform: translate(-50%, -50%);
-  opacity: 0.7;
-  filter: drop-shadow(0 0 44px rgba(232, 134, 45, 0.2));
+  opacity: 0.66;
+  filter: drop-shadow(0 0 44px rgba(245, 158, 71, 0.18));
   pointer-events: none;
 }
 
 .death-overlay--rewinding .death-overlay__rings {
-  color: var(--crimson);
-  opacity: 0.55;
+  color: var(--cream);
+  opacity: 0.5;
 }
 
 .death-overlay__content {
@@ -105,26 +104,27 @@
 }
 
 .death-overlay__kicker {
-  color: var(--amber-soft);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  color: var(--orange-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
 .death-overlay__title {
   position: relative;
   max-width: 100%;
+  color: var(--paper);
   font-family: var(--font-display);
-  font-size: clamp(2.9rem, 12vw, 8.75rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: 0.015em;
-  color: var(--bone);
+  font-size: clamp(2.8rem, 11.5vw, 8rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
   text-wrap: balance;
   text-shadow:
-    0 0 90px rgba(178, 58, 46, 0.28),
-    0 0 40px rgba(232, 134, 45, 0.18);
+    0 0 90px rgba(245, 158, 71, 0.24),
+    0 0 40px rgba(71, 110, 85, 0.22);
 }
 
 .death-overlay--dying .death-overlay__title::before,
@@ -136,23 +136,23 @@
 }
 
 .death-overlay--dying .death-overlay__title::before {
-  color: var(--crimson);
+  color: var(--orange);
   transform: translate(-3px, 1px);
   clip-path: inset(8% 0 58% 0);
   animation: death-glitch-a 420ms steps(2, end) infinite;
 }
 
 .death-overlay--dying .death-overlay__title::after {
-  color: var(--amber-soft);
+  color: var(--blush-soft);
   transform: translate(3px, -1px);
   clip-path: inset(56% 0 6% 0);
   animation: death-glitch-b 360ms steps(2, end) infinite;
 }
 
 .death-overlay__meta {
-  color: var(--mist);
-  font-size: 0.9rem;
-  letter-spacing: 0.1em;
+  color: var(--blush-soft);
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
 }
 
 .death-overlay__loop {
@@ -160,15 +160,15 @@
   right: var(--gutter);
   bottom: calc(clamp(1.1rem, 5vh, 3.5rem) + 1rem);
   z-index: 3;
-  color: var(--bone);
+  color: var(--paper);
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-size: clamp(1.05rem, 2.4vw, 1.45rem);
   letter-spacing: 0.1em;
-  opacity: 0.85;
+  opacity: 0.86;
 }
 
 .death-overlay--rewinding .death-overlay__title {
-  color: var(--amber-soft);
+  color: var(--orange-soft);
 }
 
 @keyframes death-glitch-a {

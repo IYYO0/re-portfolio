@@ -1,9 +1,9 @@
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
+  transform: translateY(18px);
   transition:
-    opacity 760ms var(--ease-out),
-    transform 760ms var(--ease-out);
+    opacity 680ms var(--ease-out),
+    transform 680ms var(--ease-out);
 }
 
 .reveal--visible {
@@ -16,14 +16,14 @@
   top: 0;
   left: 0;
   z-index: 48;
-  width: 22rem;
-  height: 22rem;
-  margin: -11rem 0 0 -11rem;
+  width: 20rem;
+  height: 20rem;
+  margin: -10rem 0 0 -10rem;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(232, 134, 45, 0.13),
-    rgba(232, 134, 45, 0.05) 36%,
+    rgba(245, 158, 71, 0.1),
+    rgba(245, 158, 71, 0.04) 38%,
     transparent 68%
   );
   pointer-events: none;
@@ -49,6 +49,10 @@
 
   .project__preview,
   .project__shot-cta {
+    transform: none;
+  }
+
+  .skill-group:hover {
     transform: none;
   }
 
@@ -83,7 +87,8 @@
   .btn:hover,
   .project__toggle:hover,
   .project__link:hover,
-  .contact__copy:hover {
+  .contact__copy:hover,
+  .skill-group:hover {
     transform: none;
   }
 

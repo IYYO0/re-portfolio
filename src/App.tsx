@@ -1,7 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { About } from './components/About';
 import { Approach } from './components/Approach';
-import { Archive } from './components/Archive';
 import { CheckpointNav } from './components/CheckpointNav';
 import { Contact } from './components/Contact';
 import { CursorSigil } from './components/CursorSigil';
@@ -49,9 +48,6 @@ export default function App() {
         </Reveal>
         <Reveal>
           <Projects />
-        </Reveal>
-        <Reveal>
-          <Archive />
         </Reveal>
         <Reveal>
           <Skills />

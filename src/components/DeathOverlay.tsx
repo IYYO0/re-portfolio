@@ -66,7 +66,7 @@ export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
           tl.to(overlay, { autoAlpha: 0.94, duration: 0.36, ease: 'power1.out' }, 0)
             .to(
               '.death-overlay__title',
-              { scale: 1.06, color: '#f4b25a', duration: 0.45, ease: 'power2.out' },
+              { scale: 1.06, color: '#f59e47', duration: 0.45, ease: 'power2.out' },
               0,
             )
             .to(
