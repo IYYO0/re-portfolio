@@ -1,23 +1,26 @@
-:root {
+:root,
+.light {
   color-scheme: light;
-  /* Palette measured from the Subaru Natsuki reference image. */
-  --paper: #fbf8f3;
-  --paper-soft: #fffdf9;
-  --paper-deep: #f5eee4;
-  --cream: #f9e4cb;
-  --blush: #dab399;
-  --blush-soft: #f2dccb;
-  --ink: #323030;
-  --ink-soft: #4b4542;
-  --muted: #786c64;
-  --line: #e8ded2;
-  --line-strong: #d7c8b9;
-  --orange: #f59e47;
-  --orange-deep: #a84f13;
-  --orange-soft: #ffd39f;
-  --forest: #476e55;
-  --forest-deep: #33523e;
-  --brown: #663f26;
+  /* Subaru Natsuki palette: warm paper, ink tracksuit, orange scarf, forest cloak. */
+  --paper: #fbf5ea;
+  --paper-soft: #fffaf2;
+  --paper-deep: #f4e7d4;
+  --cream: #f8dcb8;
+  --blush: #dfb08c;
+  --blush-soft: #f2d8c0;
+  --ink: #272524;
+  --ink-soft: #48403b;
+  --muted: #75675c;
+  --line: #e6d7c3;
+  --line-strong: #d4bfa6;
+  --orange: #f08a24;
+  --orange-deep: #9a3f0c;
+  --orange-soft: #ffc987;
+  --forest: #2f6b4f;
+  --forest-deep: #1d4a35;
+  --brown: #5f3620;
+  --tape: #f5c163;
+  --tape-ink: #2b2114;
 
   --surface: var(--paper-soft);
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
@@ -55,7 +58,7 @@
 }
 
 /* Dark theme palette derived from the GitHub contribution card reference. */
-[data-theme='dark'] {
+.dark {
   color-scheme: dark;
   --paper: #0f0f0f;
   --paper-soft: #161616;
@@ -79,4 +82,9 @@
   --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
   --shadow-lift: 0 24px 54px rgba(0, 0, 0, 0.55);
   --focus-ring: 2px solid #f0f0f0;
+}
+
+.dark {
+  --tape: #c9a451;
+  --tape-ink: #1c1710;
 }

@@ -7,10 +7,14 @@ import { CursorSigil } from './components/CursorSigil';
 import { DeathOverlay } from './components/DeathOverlay';
 import { GitHubActivity } from './components/GitHubActivity';
 import { Hero } from './components/Hero';
+import { LoopCheckpoint } from './components/LoopCheckpoint';
 import { Now } from './components/Now';
 import { Projects } from './components/Projects';
 import { Reveal } from './components/Reveal';
 import { Skills } from './components/Skills';
+import { Stickman } from './components/Stickman';
+import { TopMarquee } from './components/TopMarquee';
+import { profile } from './data/profile';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useReturnByDeath } from './hooks/useReturnByDeath';
@@ -36,14 +40,10 @@ export default function App() {
 
   return (
     <div className="site" ref={scopeRef}>
+      <TopMarquee />
       <CheckpointNav />
       <main>
-        <Hero
-          onTriggerDeath={triggerDeath}
-          loopCount={loopCount}
-          secretUnlocked={secretUnlocked}
-          phase={phase}
-        />
+        <Hero />
         <Reveal>
           <About />
         </Reveal>
@@ -65,7 +65,22 @@ export default function App() {
         <Reveal>
           <Contact />
         </Reveal>
+        <Reveal>
+          <LoopCheckpoint
+            onTriggerDeath={triggerDeath}
+            loopCount={loopCount}
+            secretUnlocked={secretUnlocked}
+            phase={phase}
+          />
+        </Reveal>
       </main>
+      <footer className="site-footer site-footer--page">
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+        <span>Built loop by loop.</span>
+      </footer>
+      <Stickman />
       <CursorSigil />
       <DeathOverlay phase={phase} loopCount={loopCount} />
     </div>

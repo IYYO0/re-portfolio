@@ -118,12 +118,6 @@ export function Contact() {
           </aside>
         </div>
 
-        <footer className="site-footer">
-          <span>
-            © {new Date().getFullYear()} {profile.name}
-          </span>
-          <span>Built loop by loop.</span>
-        </footer>
       </div>
     </section>
   );

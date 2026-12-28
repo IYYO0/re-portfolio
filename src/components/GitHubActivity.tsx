@@ -1,4 +1,3 @@
-import { profile } from '../data/profile';
 import {
   GITHUB_SNAPSHOT,
   buildCalendarCells,
@@ -31,7 +30,7 @@ export function GitHubActivity() {
       <div className="section__inner">
         <div className="gh-card" id="github-card">
           <h2 className="sr-only" id="activity-title">
-            GitHub activity and contact
+            GitHub activity
           </h2>
 
           <div className="gh-card__calendar">
@@ -99,30 +98,6 @@ export function GitHubActivity() {
             </div>
           </div>
 
-          <div className="gh-divider" aria-hidden="true" />
-
-          <div className="gh-card__cta">
-            <p className="gh-cta__text">Building something? Let&apos;s talk.</p>
-            <div className="gh-cta__actions">
-              <a
-                className="gh-btn gh-btn--primary"
-                href={`mailto:${profile.email}?subject=Intro%20call`}
-              >
-                <svg className="gh-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3.25" y="5" width="17.5" height="16" rx="2.5" />
-                  <path d="M8 3v4M16 3v4M3.25 10h17.5" />
-                </svg>
-                Book an intro call
-              </a>
-              <a className="gh-btn gh-btn--ghost" href={`mailto:${profile.email}`}>
-                <svg className="gh-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3.25" y="5.25" width="17.5" height="13.5" rx="2.5" />
-                  <path d="m4 7 8 6 8-6" />
-                </svg>
-                Send an email
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </section>

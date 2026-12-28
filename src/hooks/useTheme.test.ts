@@ -18,16 +18,21 @@ function stubMatchMedia(dark: boolean) {
   );
 }
 
+function resetDocumentTheme() {
+  document.documentElement.classList.remove('light', 'dark');
+  document.documentElement.style.colorScheme = '';
+}
+
 beforeEach(() => {
   window.localStorage.clear();
-  document.documentElement.removeAttribute('data-theme');
+  resetDocumentTheme();
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   window.localStorage.clear();
-  document.documentElement.removeAttribute('data-theme');
+  resetDocumentTheme();
 });
 
 describe('useTheme', () => {
@@ -38,7 +43,8 @@ describe('useTheme', () => {
     const { result } = renderHook(() => useTheme());
 
     expect(result.current.theme).toBe('dark');
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    expect(document.documentElement).toHaveClass('dark');
+    expect(document.documentElement).not.toHaveClass('light');
   });
 
   it('falls back to the system color preference', () => {
@@ -47,7 +53,8 @@ describe('useTheme', () => {
     const { result } = renderHook(() => useTheme());
 
     expect(result.current.theme).toBe('dark');
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    expect(document.documentElement).toHaveClass('dark');
+    expect(document.documentElement.style.colorScheme).toBe('dark');
   });
 
   it('toggles the theme, updates the meta color, and persists the choice', () => {
@@ -63,13 +70,14 @@ describe('useTheme', () => {
     act(() => result.current.toggleTheme());
 
     expect(result.current.theme).toBe('dark');
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    expect(document.documentElement).toHaveClass('dark');
     expect(meta.content).toBe('#0f0f0f');
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
 
     act(() => result.current.toggleTheme());
     expect(result.current.theme).toBe('light');
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+    expect(document.documentElement).toHaveClass('light');
+    expect(document.documentElement).not.toHaveClass('dark');
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
     meta.remove();
   });

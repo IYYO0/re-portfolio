@@ -1,56 +1,22 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { Hero } from './Hero';
 
 describe('Hero', () => {
-  it('renders the loop state and restarts from the portrait button', () => {
-    const onTriggerDeath = vi.fn();
-    const { container } = render(
-      <Hero onTriggerDeath={onTriggerDeath} loopCount={0} secretUnlocked={false} />,
+  it('renders the intro, location, say hi link, and inline theme toggle', () => {
+    const { container } = render(<Hero />);
+
+    expect(screen.getByRole('heading', { name: 'Dario' })).toBeInTheDocument();
+    expect(screen.getByText(/AI Engineer \/ Student/i)).toBeInTheDocument();
+    expect(screen.getByText(/Bekasi, Indonesia/i)).toBeInTheDocument();
+    expect(container.querySelector('.hero__meta-link')).toHaveAttribute('href', '#contact');
+    expect(container.querySelector('.hero__meta .theme-toggle')).toHaveAttribute(
+      'role',
+      'switch',
     );
-
-    expect(screen.getByText(/LOOP 01/i)).toBeInTheDocument();
-    expect(screen.queryByText(/MEMORY ECHO\s*\/\//i)).not.toBeInTheDocument();
-
-    const portrait = container.querySelector('.hero__portrait-img');
-    expect(portrait).toHaveAttribute('src', '/images/dario-portrait.webp');
-
-    fireEvent.click(screen.getByRole('button', { name: /restart the loop/i }));
-    expect(onTriggerDeath).toHaveBeenCalledTimes(1);
-  });
-
-  it('activates the portrait button from the keyboard', async () => {
-    const user = userEvent.setup();
-    const onTriggerDeath = vi.fn();
-    render(
-      <Hero onTriggerDeath={onTriggerDeath} loopCount={0} secretUnlocked={false} />,
+    expect(screen.getByRole('link', { name: /view selected work/i })).toHaveAttribute(
+      'href',
+      '#projects',
     );
-
-    const portrait = screen.getByRole('button', { name: /restart the loop/i });
-    portrait.focus();
-    await user.keyboard('{Enter}');
-    expect(onTriggerDeath).toHaveBeenCalledTimes(1);
-  });
-
-  it('shows the memory echo once the secret is unlocked', () => {
-    render(<Hero onTriggerDeath={vi.fn()} loopCount={3} secretUnlocked />);
-    expect(screen.getByText(/LOOP 04/i)).toBeInTheDocument();
-    expect(screen.getByText(/MEMORY ECHO\s*\/\//i)).toBeInTheDocument();
-  });
-
-  it('marks the portrait as disabled while a rewind transition is active', () => {
-    const props = {
-      onTriggerDeath: vi.fn(),
-      loopCount: 0,
-      secretUnlocked: false,
-    };
-    const { rerender } = render(<Hero {...props} phase="dying" />);
-    const portrait = screen.getByRole('button', { name: /restart the loop/i });
-
-    expect(portrait).toHaveAttribute('aria-disabled', 'true');
-
-    rerender(<Hero {...props} phase="idle" />);
-    expect(portrait).not.toHaveAttribute('aria-disabled');
   });
 });

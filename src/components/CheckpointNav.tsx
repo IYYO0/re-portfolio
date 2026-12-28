@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { ThemeToggle } from './ThemeToggle';
 
 type SectionId =
   | 'top'
@@ -101,7 +100,6 @@ export function CheckpointNav() {
               );
             })}
           </ul>
-          <ThemeToggle />
         </div>
       </div>
     </nav>

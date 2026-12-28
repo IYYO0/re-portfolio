@@ -1,0 +1,203 @@
+/* Top marquee — warm scarf-tape strip like the reference, always seamless. */
+.top-marquee {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(95, 54, 32, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 46%),
+    repeating-linear-gradient(90deg, rgba(43, 33, 20, 0.04) 0 2px, transparent 2px 9px),
+    var(--tape);
+  color: var(--tape-ink);
+  font-family: var(--font-hand);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.45rem 0;
+}
+
+.top-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: top-marquee-scroll 90s linear infinite;
+  will-change: transform;
+}
+
+.top-marquee:hover .top-marquee__track {
+  animation-play-state: paused;
+}
+
+.top-marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100vw;
+}
+
+.top-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.7rem;
+  white-space: nowrap;
+}
+
+.top-marquee__mark {
+  color: var(--forest-deep);
+  font-size: 0.62rem;
+  transform: translateY(-0.04em);
+}
+
+.dark .top-marquee {
+  border-bottom-color: rgba(0, 0, 0, 0.45);
+}
+
+.dark .top-marquee__mark {
+  color: #3d2f12;
+}
+
+@keyframes top-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Loop checkpoint docked at the bottom so poking it has somewhere to go. */
+.loop-checkpoint {
+  border-bottom: 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(240, 138, 36, 0.13), transparent 20rem),
+    radial-gradient(circle at 88% 82%, rgba(47, 107, 79, 0.12), transparent 22rem);
+}
+
+.loop-checkpoint .hero__card {
+  margin-top: 0;
+}
+
+/* Scroll-following stickman buddy, docked beside the content on desktop. */
+.stickman {
+  position: fixed;
+  top: var(--nav-height);
+  left: clamp(1rem, calc(50% + 23rem + 2rem), calc(100vw - 5.25rem));
+  z-index: 29;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 4.5rem;
+  height: 6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--forest-deep);
+  cursor: pointer;
+  transform: translate3d(0, 10px, 0);
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stickman:hover {
+  color: var(--orange-deep);
+}
+
+.stickman:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.stickman__figure {
+  width: 3.4rem;
+  height: 4.65rem;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.dark .stickman {
+  color: var(--ink);
+}
+
+.stickman__note {
+  position: absolute;
+  top: 1.75rem;
+  right: calc(100% + 0.05rem);
+  color: var(--orange-deep);
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.9;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+.dark .stickman__note {
+  color: var(--ink-soft);
+}
+
+.stickman--poked .stickman__figure {
+  animation: stickman-poke 600ms var(--ease-out);
+}
+
+.stickman--poked .stickman__note {
+  animation: stickman-note 600ms var(--ease-out);
+}
+
+@keyframes stickman-poke {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+  55% {
+    transform: translateY(-2px) rotate(7deg);
+  }
+  80% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes stickman-note {
+  50% {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+
+@media (max-width: 899px) {
+  .stickman {
+    top: auto;
+    right: 0.85rem;
+    bottom: 0.9rem;
+    left: auto;
+    width: 3.35rem;
+    height: 4.15rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(255, 250, 242, 0.86);
+    box-shadow: 0 8px 20px rgba(50, 48, 48, 0.12);
+    backdrop-filter: blur(10px);
+    transform: none;
+  }
+
+  .dark .stickman {
+    background: rgba(22, 22, 22, 0.86);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+  }
+
+  .stickman__figure {
+    width: 2.25rem;
+    height: 3rem;
+  }
+
+  .stickman__note {
+    display: none;
+  }
+}

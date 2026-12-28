@@ -1,23 +1,19 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fbf8f3" />
     <meta
       name="description"
-      content="Dario — AI engineer and student in Bekasi. Selected builds, experiments, skills, and ways to get in touch."
+      content="Dario — student and AI engineer from Bekasi. Featured projects, real GitHub activity, and a little aura."
     />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0D0C'/%3E%3Cpath d='M16 5l3.2 7.8L27 16l-7.8 3.2L16 27l-3.2-7.8L5 16l7.8-3.2z' fill='%23E8862D'/%3E%3C/svg%3E"
-    />
+    <meta name="theme-color" content="#fbf5ea" />
     <title>Re:Portfolio — Dario</title>
     <script>
       (function () {
         var theme = 'light';
         try {
-          var stored = localStorage.getItem('re-portfolio-theme');
+          var stored = localStorage.getItem('theme');
           if (stored === 'light' || stored === 'dark') {
             theme = stored;
           } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -26,9 +22,17 @@
         } catch (error) {
           theme = 'light';
         }
-        document.documentElement.setAttribute('data-theme', theme);
+        var html = document.documentElement;
+        if (theme === 'dark') {
+          html.classList.add('dark');
+          html.classList.remove('light');
+        } else {
+          html.classList.add('light');
+          html.classList.remove('dark');
+        }
+        html.style.colorScheme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f0f0f' : '#fbf8f3');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f0f0f' : '#fbf5ea');
       })();
     </script>
   </head>

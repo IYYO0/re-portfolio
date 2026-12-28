@@ -16,7 +16,7 @@ describe('portfolio sections', () => {
     expect(screen.getByRole('heading', { name: /loop log/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /trials/i })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /archive/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /github activity and contact/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /github activity/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /authorities/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /how i work/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /^now$/i })).toBeInTheDocument();

@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 
 export type Theme = 'light' | 'dark';
 
-export const THEME_STORAGE_KEY = 're-portfolio-theme';
+export const THEME_STORAGE_KEY = 'theme';
 export const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 function getStoredTheme(): Theme | null {
@@ -26,11 +26,14 @@ function getInitialTheme(): Theme {
   return getStoredTheme() ?? getSystemTheme();
 }
 
-export function applyTheme(theme: Theme) {
+function applyTheme(theme: Theme) {
   if (typeof document === 'undefined') return;
-  document.documentElement.setAttribute('data-theme', theme);
+  const root = document.documentElement;
+  root.classList.remove('light', 'dark');
+  root.classList.add(theme);
+  root.style.colorScheme = theme;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (meta) meta.content = theme === 'dark' ? '#0f0f0f' : '#fbf8f3';
+  if (meta) meta.content = theme === 'dark' ? '#0f0f0f' : '#fbf5ea';
 }
 
 function persistTheme(theme: Theme) {
@@ -45,7 +48,7 @@ function persistTheme(theme: Theme) {
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyTheme(theme);
   }, [theme]);
 

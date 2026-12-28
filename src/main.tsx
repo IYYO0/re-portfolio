@@ -7,6 +7,7 @@ import './styles/hero.css';
 import './styles/overlay.css';
 import './styles/sections.css';
 import './styles/activity.css';
+import './styles/extras.css';
 import './styles/motion.css';
 import './styles/theme.css';
 

@@ -31,7 +31,7 @@ describe('GitHubActivity', () => {
     );
   });
 
-  it('renders month labels, the legend, and CTA links', () => {
+  it('renders month labels and the legend without a work CTA', () => {
     const { container } = render(<GitHubActivity />);
     const months = [...container.querySelectorAll<HTMLElement>('.gh-month')];
 
@@ -58,13 +58,9 @@ describe('GitHubActivity', () => {
     expect(legend.textContent).toContain('less');
     expect(legend.textContent).toContain('more');
 
-    expect(screen.getByText("Building something? Let's talk.")).toBeInTheDocument();
-    const introCall = screen.getByRole('link', { name: 'Book an intro call' });
-    const email = screen.getByRole('link', { name: 'Send an email' });
-    expect(introCall).toHaveAttribute(
-      'href',
-      'mailto:muhammaddarioeshan@gmail.com?subject=Intro%20call',
-    );
-    expect(email).toHaveAttribute('href', 'mailto:muhammaddarioeshan@gmail.com');
+    expect(screen.queryByText("Building something? Let's talk.")).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /book an intro call/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /send an email/i })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link')).toHaveLength(1);
   });
 });
