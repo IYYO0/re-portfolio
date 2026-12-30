@@ -3,6 +3,7 @@ import { profile, type Project } from '../data/profile';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { canUseVisualMotion } from '../lib/env';
 import { gsap } from '../lib/gsap';
+import { TextReveal } from './TextReveal';
 
 function safeProjectHref(href?: string): string | undefined {
   return href && href.startsWith('https://') ? href : undefined;
@@ -148,9 +149,13 @@ export function Projects({ projects = profile.projects }: ProjectsProps) {
       <div className="section__inner">
         <div className="projects__head">
           <div className="section__heading">
-            <h2 id="projects-title" className="section__title">
-              Trials
-            </h2>
+            <TextReveal
+              as="h2"
+              id="projects-title"
+              className="section__title"
+              text="Trials"
+              suffix="."
+            />
           </div>
           <p className="projects__lead">
             Selected builds, with the decisions behind each one.

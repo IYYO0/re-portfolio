@@ -3,6 +3,9 @@ import {
   buildCalendarCells,
   monthLabelColumns,
 } from '../data/github';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { canUseVisualMotion } from '../lib/env';
+import CountUp from './reactbits/CountUp/CountUp';
 
 const CELLS = buildCalendarCells();
 const MONTHS = monthLabelColumns();
@@ -25,6 +28,9 @@ const snapshotEnd = (() => {
 const heatmapLabel = `Contribution heatmap for ${GITHUB_SNAPSHOT.username}: ${GITHUB_SNAPSHOT.contributions} contributions across ${GITHUB_SNAPSHOT.activeDays} active days, from ${formatSnapshotDate(GITHUB_SNAPSHOT.startDate)} to ${formatSnapshotDate(snapshotEnd)} (snapshot ${formatSnapshotDate(GITHUB_SNAPSHOT.capturedAt)}).`;
 
 export function GitHubActivity() {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const animateCount = !prefersReducedMotion && canUseVisualMotion();
+
   return (
     <section id="activity" className="section activity" aria-labelledby="activity-title">
       <div className="section__inner">
@@ -77,7 +83,21 @@ export function GitHubActivity() {
 
           <div className="gh-card__summary">
             <p className="gh-contributions">
-              <strong>{GITHUB_SNAPSHOT.contributions}</strong> contributions in the last year on{' '}
+              <strong>
+                {animateCount ? (
+                  <CountUp
+                    from={0}
+                    to={GITHUB_SNAPSHOT.contributions}
+                    duration={1.4}
+                    delay={0.1}
+                    easing="easeOut"
+                    trigger="view"
+                  />
+                ) : (
+                  GITHUB_SNAPSHOT.contributions
+                )}
+              </strong>{' '}
+              contributions in the last year on{' '}
               <a
                 className="gh-handle"
                 href={`https://github.com/${GITHUB_SNAPSHOT.username}`}

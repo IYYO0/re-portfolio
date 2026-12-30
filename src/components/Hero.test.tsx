@@ -18,5 +18,10 @@ describe('Hero', () => {
       'href',
       '#projects',
     );
+    // Browser-only canvas effects stay off in the static/jsdom fallback.
+    expect(container.querySelector('.hero__rays')).not.toBeInTheDocument();
+    expect(container.querySelector('.hero__noise')).not.toBeInTheDocument();
+    expect(container.querySelector('.text-reveal')).not.toBeInTheDocument();
+    expect(container.querySelector('.hero__actions .btn--primary')).toBeInTheDocument();
   });
 });

@@ -25,6 +25,10 @@ describe('portfolio sections', () => {
     for (const project of profile.projects) {
       expect(screen.getByRole('heading', { name: project.title })).toBeInTheDocument();
     }
+
+    expect(document.querySelectorAll('.skill-group.spotlight-card')).toHaveLength(
+      profile.skillGroups.length,
+    );
   });
 
   it('shows the real project preview image when provided', () => {

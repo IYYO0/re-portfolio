@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { profile } from '../data/profile';
+import { Guestbook } from './Guestbook';
+import { TextReveal } from './TextReveal';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -57,9 +59,13 @@ export function Contact() {
       <div className="section__inner">
         <div className="contact__layout">
           <div className="contact__main">
-            <h2 id="contact-title" className="section__title">
-              Final Checkpoint
-            </h2>
+            <TextReveal
+              as="h2"
+              id="contact-title"
+              className="section__title"
+              text="Final Checkpoint"
+              suffix="."
+            />
             <p className="contact__lead">
               Have a project in mind, a role to fill, or just want to compare notes? Send a
               message and I will get back to you.
@@ -118,6 +124,7 @@ export function Contact() {
           </aside>
         </div>
 
+        <Guestbook />
       </div>
     </section>
   );

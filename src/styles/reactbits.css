@@ -1,0 +1,78 @@
+/* React Bits integration: keep the editorial paper/ink surfaces, let the
+   free components add depth and feedback without replacing the layout. */
+
+/* Hero atmosphere */
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__rays {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__noise {
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__rays,
+  .hero__noise {
+    display: none;
+  }
+}
+
+/* Spotlight cards sit on top of the existing skill-group surface */
+.skill-group.spotlight-card {
+  padding: 1.2rem 1.15rem 1rem;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 22px rgba(50, 48, 48, 0.055);
+}
+
+.dark .skill-group.spotlight-card {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
+
+.skill-group.spotlight-card:hover {
+  box-shadow: 0 14px 30px rgba(50, 48, 48, 0.09);
+}
+
+.dark .skill-group.spotlight-card:hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.skill-group.spotlight-card .spotlight-card__light {
+  mix-blend-mode: multiply;
+}
+
+.dark .skill-group.spotlight-card .spotlight-card__light {
+  mix-blend-mode: screen;
+}
+
+/* TextReveal (BlurText): clean word-by-word soft-focus entrance */
+.text-reveal {
+  min-width: 0;
+}
+
+/* The animated suffix replaces the CSS dot while TextReveal is mounted. */
+.section__title.text-reveal::after,
+.hero__name.text-reveal::after {
+  content: none;
+}
+
+.text-reveal__suffix {
+  color: var(--orange-deep);
+}
+
+/* BlurText owns the loop-line entrance when motion is enabled. */
+.hero__loop-line.text-reveal {
+  animation: none;
+}
+
+/* The ClickSpark wrapper should not change the page's scroll layout. */
+.site-spark {
+  min-height: 100vh;
+}

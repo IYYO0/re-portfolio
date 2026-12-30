@@ -53,7 +53,7 @@
   }
 
   .skill-group:hover {
-    transform: none;
+    translate: none;
   }
 
   .hero__portrait:hover .hero__portrait-img,
@@ -91,7 +91,7 @@
   .contact__copy:hover,
   .theme-toggle:hover,
   .skill-group:hover {
-    transform: none;
+    translate: none;
   }
 
   .contact__social-link:hover {

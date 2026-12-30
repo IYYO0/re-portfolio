@@ -44,18 +44,8 @@ export function usePortfolioMotion(
               if (context.isReverted) return;
 
               context.add(() => {
-                const headings = section.querySelectorAll<HTMLElement>('.section__title');
-                if (headings.length > 0) {
-                  gsap.from(headings, {
-                    y: 42,
-                    autoAlpha: 0,
-                    duration: 0.9,
-                    ease: 'power3.out',
-                    stagger: 0.08,
-                    clearProps: 'visibility',
-                  });
-                }
-
+                // Section titles use the TextReveal blur entrance; keep the
+                // remaining chapter copy on a quiet fade-up.
                 const leads = section.querySelectorAll<HTMLElement>(
                   '.section__lead, .projects__lead, .skills__lead, .about__lead, .contact__lead, .approach__lead, .now__lead',
                 );
@@ -106,7 +96,9 @@ export function usePortfolioMotion(
                     ease: 'power3.out',
                     delay: 0.12,
                     stagger: 0.09,
-                    clearProps: 'visibility',
+                    // Hand transform control back to CSS after the entrance so
+                    // the hover lift and SpotlightCard pointer effects can work.
+                    clearProps: 'visibility,transform,translate,rotate,scale',
                   });
                 }
 
@@ -126,7 +118,7 @@ export function usePortfolioMotion(
                 }
 
                 const contactTargets = section.querySelectorAll<HTMLElement>(
-                  '.contact__email-row, .contact__socials, .site-footer',
+                  '.contact__email-row, .contact__socials, .guestbook, .site-footer',
                 );
                 if (contactTargets.length > 0) {
                   gsap.from(contactTargets, {

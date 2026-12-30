@@ -79,6 +79,7 @@
 
 /* Scroll-following stickman buddy, docked beside the content on desktop. */
 .stickman {
+  --stickman-tilt: 0deg;
   position: fixed;
   top: var(--nav-height);
   left: clamp(1rem, calc(50% + 23rem + 2rem), calc(100vw - 5.25rem));
@@ -99,6 +100,26 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.stickman[data-parts-left='5'] {
+  --stickman-tilt: -4deg;
+}
+
+.stickman[data-parts-left='4'] {
+  --stickman-tilt: 5deg;
+}
+
+.stickman[data-parts-left='3'] {
+  --stickman-tilt: -6deg;
+}
+
+.stickman[data-parts-left='2'] {
+  --stickman-tilt: 7deg;
+}
+
+.stickman[data-parts-left='1'] {
+  --stickman-tilt: -8deg;
+}
+
 .stickman:hover {
   color: var(--orange-deep);
 }
@@ -108,12 +129,65 @@
   outline-offset: 3px;
 }
 
+.stickman[aria-disabled='true'] {
+  cursor: default;
+}
+
 .stickman__figure {
   width: 3.4rem;
   height: 4.65rem;
   overflow: visible;
+  transform: rotate(var(--stickman-tilt));
   transform-origin: 50% 100%;
-  transition: color var(--dur-fast) var(--ease-out);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.stickman__part {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.stickman__part--gone {
+  animation: stickman-part-out 420ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.stickman__part--head {
+  --part-x: 0px;
+  --part-y: -9px;
+  --part-rot: -22deg;
+}
+
+.stickman__part--arm-left {
+  --part-x: -8px;
+  --part-y: 6px;
+  --part-rot: -30deg;
+}
+
+.stickman__part--arm-right {
+  --part-x: 8px;
+  --part-y: -6px;
+  --part-rot: 30deg;
+}
+
+.stickman__part--leg-left {
+  --part-x: -7px;
+  --part-y: 9px;
+  --part-rot: -24deg;
+}
+
+.stickman__part--leg-right {
+  --part-x: 7px;
+  --part-y: 9px;
+  --part-rot: 24deg;
+}
+
+.stickman__part--torso {
+  --part-x: 0px;
+  --part-y: 7px;
+  --part-rot: 10deg;
 }
 
 .dark .stickman {
@@ -149,19 +223,19 @@
 
 @keyframes stickman-poke {
   0% {
-    transform: translateY(0) rotate(0);
+    transform: translateY(0) rotate(var(--stickman-tilt));
   }
   25% {
-    transform: translateY(-4px) rotate(-8deg);
+    transform: translateY(-4px) rotate(calc(var(--stickman-tilt) - 8deg));
   }
   55% {
-    transform: translateY(-2px) rotate(7deg);
+    transform: translateY(-2px) rotate(calc(var(--stickman-tilt) + 7deg));
   }
   80% {
-    transform: translateY(0) rotate(-3deg);
+    transform: translateY(0) rotate(calc(var(--stickman-tilt) - 3deg));
   }
   100% {
-    transform: translateY(0) rotate(0);
+    transform: translateY(0) rotate(var(--stickman-tilt));
   }
 }
 
@@ -171,33 +245,18 @@
   }
 }
 
-@media (max-width: 899px) {
-  .stickman {
-    top: auto;
-    right: 0.85rem;
-    bottom: 0.9rem;
-    left: auto;
-    width: 3.35rem;
-    height: 4.15rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: rgba(255, 250, 242, 0.86);
-    box-shadow: 0 8px 20px rgba(50, 48, 48, 0.12);
-    backdrop-filter: blur(10px);
-    transform: none;
+@keyframes stickman-part-out {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(1);
   }
-
-  .dark .stickman {
-    background: rgba(22, 22, 22, 0.86);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+  35% {
+    opacity: 1;
+    transform: translate(0, -2px) rotate(0) scale(1.06);
   }
-
-  .stickman__figure {
-    width: 2.25rem;
-    height: 3rem;
-  }
-
-  .stickman__note {
-    display: none;
+  100% {
+    opacity: 0;
+    transform: translate(var(--part-x, 0px), var(--part-y, 0px))
+      rotate(var(--part-rot, 0deg)) scale(0.82);
   }
 }

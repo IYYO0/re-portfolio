@@ -1,4 +1,5 @@
 import { profile } from '../data/profile';
+import { TextReveal } from './TextReveal';
 
 export function Now() {
   return (
@@ -6,9 +7,13 @@ export function Now() {
       <div className="section__inner">
         <div className="now__layout">
           <div className="section__heading">
-            <h2 id="now-title" className="section__title">
-              Now
-            </h2>
+            <TextReveal
+              as="h2"
+              id="now-title"
+              className="section__title"
+              text="Now"
+              suffix="."
+            />
             <p className="now__lead">What has my attention at the moment.</p>
           </div>
 

@@ -18,8 +18,8 @@ export interface UseReturnByDeathResult {
 
 export function useReturnByDeath({
   maxLoops = 3,
-  dyingMs = 900,
-  rewindMs = 450,
+  dyingMs = 2000,
+  rewindMs = 1000,
   onCheckpoint,
 }: UseReturnByDeathOptions = {}): UseReturnByDeathResult {
   const [loopCount, setLoopCount] = useState(0);

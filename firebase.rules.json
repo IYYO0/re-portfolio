@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "guestbook": {
+      ".read": true,
+      "$messageId": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['name', 'text', 'ts', 'visitorId']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 40 && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 300 && newData.child('ts').isString() && newData.child('ts').val().matches(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$/) && newData.child('visitorId').isString() && newData.child('visitorId').val().length > 0 && newData.child('visitorId').val().length <= 80 && (!newData.hasChild('replyTo') || (newData.child('replyTo').hasChildren(['id', 'name', 'snippet']) && newData.child('replyTo').child('id').isString() && newData.child('replyTo').child('id').val().length > 0 && newData.child('replyTo').child('id').val().length <= 100 && newData.child('replyTo').child('name').isString() && newData.child('replyTo').child('name').val().length > 0 && newData.child('replyTo').child('name').val().length <= 40 && newData.child('replyTo').child('snippet').isString() && newData.child('replyTo').child('snippet').val().length > 0 && newData.child('replyTo').child('snippet').val().length <= 80))"
+      }
+    }
+  }
+}

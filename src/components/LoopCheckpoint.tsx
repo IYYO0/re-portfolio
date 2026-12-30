@@ -1,5 +1,6 @@
 import { HERO_LOOP_LINES, profile } from '../data/profile';
 import type { LoopPhase } from '../hooks/useReturnByDeath';
+import { TextReveal } from './TextReveal';
 
 interface LoopCheckpointProps {
   onTriggerDeath: () => void;
@@ -88,9 +89,17 @@ export function LoopCheckpoint({
               </div>
             </div>
 
-            <p className="hero__loop-line" key={loopCount}>
-              {loopLine}
-            </p>
+            <TextReveal
+              key={loopCount}
+              as="p"
+              className="hero__loop-line"
+              text={loopLine}
+              trigger="load"
+              delay={36}
+              stepDuration={0.56}
+              blur={6}
+              distance={8}
+            />
             <p className="hero__hint">
               Poke the portrait to rewind to the top. Three loops wake an echo.
             </p>

@@ -1,13 +1,18 @@
 import { profile } from '../data/profile';
+import { TextReveal } from './TextReveal';
 
 export function About() {
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
       <div className="section__inner">
         <div className="section__heading">
-          <h2 id="about-title" className="section__title">
-            Loop Log
-          </h2>
+          <TextReveal
+            as="h2"
+            id="about-title"
+            className="section__title"
+            text="Loop Log"
+            suffix="."
+          />
         </div>
 
         <div className="about__content">

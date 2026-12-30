@@ -1,4 +1,5 @@
 import { profile } from '../data/profile';
+import { TextReveal } from './TextReveal';
 
 export function Approach() {
   return (
@@ -6,9 +7,13 @@ export function Approach() {
       <div className="section__inner">
         <div className="approach__layout">
           <div className="section__heading">
-            <h2 id="approach-title" className="section__title">
-              How I Work
-            </h2>
+            <TextReveal
+              as="h2"
+              id="approach-title"
+              className="section__title"
+              text="How I Work"
+              suffix="."
+            />
             <p className="approach__lead">
               A simple way of building: cut the busywork, learn by making, and leave
               something useful behind.

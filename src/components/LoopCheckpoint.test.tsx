@@ -11,6 +11,9 @@ describe('LoopCheckpoint', () => {
     );
 
     expect(screen.getByText(/LOOP 01/i)).toBeInTheDocument();
+    expect(container.querySelector('.hero__counter-value')).toHaveTextContent('LOOP 01');
+    expect(container.querySelector('.text-reveal')).not.toBeInTheDocument();
+    expect(screen.getByText(/For you, again and again\./i)).toBeInTheDocument();
     expect(screen.queryByText(/MEMORY ECHO\s*\/\//i)).not.toBeInTheDocument();
 
     const portrait = container.querySelector('.hero__portrait-img');

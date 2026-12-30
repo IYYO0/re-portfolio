@@ -14,12 +14,12 @@ describe('useReturnByDeath', () => {
     expect(result.current.phase).toBe('dying');
     expect(onCheckpoint).not.toHaveBeenCalled();
 
-    act(() => vi.advanceTimersByTime(900));
+    act(() => vi.advanceTimersByTime(2000));
     expect(onCheckpoint).toHaveBeenCalledTimes(1);
     expect(result.current.phase).toBe('rewinding');
     expect(result.current.loopCount).toBe(0);
 
-    act(() => vi.advanceTimersByTime(450));
+    act(() => vi.advanceTimersByTime(1000));
     expect(result.current.phase).toBe('idle');
     expect(result.current.loopCount).toBe(1);
   });
@@ -32,7 +32,7 @@ describe('useReturnByDeath', () => {
       result.current.triggerDeath();
       result.current.triggerDeath();
     });
-    act(() => vi.advanceTimersByTime(1350));
+    act(() => vi.advanceTimersByTime(3000));
     expect(result.current.loopCount).toBe(1);
   });
 
@@ -42,7 +42,7 @@ describe('useReturnByDeath', () => {
 
     for (let i = 0; i < 3; i++) {
       act(() => result.current.triggerDeath());
-      act(() => vi.advanceTimersByTime(1350));
+      act(() => vi.advanceTimersByTime(3000));
     }
 
     expect(result.current.loopCount).toBe(3);

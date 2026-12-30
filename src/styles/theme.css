@@ -257,6 +257,76 @@
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
 }
 
+/* Guestbook */
+.dark .guestbook {
+  background: linear-gradient(160deg, rgba(22, 22, 22, 0.96), rgba(31, 31, 31, 0.72));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.dark .guestbook__form {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dark .guestbook__quote,
+.dark .guestbook__input,
+.dark .guestbook__anon,
+.dark .guestbook__live,
+.dark .guestbook__badge {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dark .guestbook__avatar {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dark .guestbook__avatar--host,
+.dark .guestbook__badge--host {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+.dark .guestbook__live {
+  color: var(--ink-soft);
+}
+
+.dark .guestbook__live-dot {
+  box-shadow: 0 0 0 3px rgba(240, 240, 240, 0.12);
+}
+
+.dark .guestbook__message:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dark .guestbook__message--highlight {
+  background: var(--paper-deep);
+}
+
+.dark .guestbook__replying {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dark .guestbook__cancel-reply:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark .guestbook__send:hover:not(:disabled) {
+  background: #ffffff;
+  color: #0f0f0f;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.dark .guestbook__error,
+.dark .guestbook__count--over,
+.dark .guestbook__delete:hover {
+  color: #f0a08a;
+}
+
+.dark .guestbook__error {
+  border-color: rgba(240, 160, 138, 0.35);
+  background: rgba(240, 160, 138, 0.08);
+}
+
 /* Death overlay stays dark in both themes. */
 .dark .death-overlay {
   background:

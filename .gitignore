@@ -3,3 +3,5 @@ dist/
 .taste-skill/
 .superpowers/
 *.log
+.env.local
+.env.*.local

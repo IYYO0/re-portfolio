@@ -27,62 +27,77 @@ export function DeathOverlay({ phase, loopCount }: DeathOverlayProps) {
         if (phase === 'dying') {
           tl.fromTo(
             overlay,
-            { autoAlpha: 0.25 },
-            { autoAlpha: 1, duration: 0.18, ease: 'power1.out' },
+            { autoAlpha: 0.2 },
+            { autoAlpha: 1, duration: 0.35, ease: 'power1.out' },
             0,
           )
             .from(
               '.death-overlay__rings',
-              { scale: 1.12, rotation: -8, autoAlpha: 0, duration: 1.05, ease: 'power2.out' },
+              { scale: 1.16, rotation: -10, autoAlpha: 0, duration: 1.85, ease: 'power2.out' },
               0,
             )
             .from(
               '.death-overlay__title',
-              { yPercent: 16, scale: 0.94, autoAlpha: 0, duration: 0.55, ease: 'expo.out' },
-              0.08,
+              { yPercent: 20, scale: 0.9, autoAlpha: 0, duration: 1.1, ease: 'expo.out' },
+              0.12,
             )
             .from(
               ['.death-overlay__kicker', '.death-overlay__meta'],
-              { y: 12, autoAlpha: 0, duration: 0.4, stagger: 0.06 },
-              0.16,
+              { y: 14, autoAlpha: 0, duration: 0.7, stagger: 0.12 },
+              0.28,
             )
             .from(
               '.death-overlay__bar',
-              { scaleY: 0, duration: 0.5, ease: 'power3.inOut', stagger: 0.05 },
+              { scaleY: 0, duration: 0.9, ease: 'power3.inOut', stagger: 0.08 },
               0,
             )
             .fromTo(
               '.death-overlay__sweep',
               { xPercent: -130, autoAlpha: 0 },
-              { xPercent: 130, autoAlpha: 0.8, duration: 0.85, ease: 'power2.inOut' },
-              0.08,
+              { xPercent: 130, autoAlpha: 0.8, duration: 1.55, ease: 'power2.inOut' },
+              0.15,
             )
             .from(
               '.death-overlay__loop',
-              { autoAlpha: 0, x: 18, duration: 0.4 },
-              0.2,
+              { autoAlpha: 0, x: 22, duration: 0.7 },
+              0.35,
             );
         } else {
-          tl.to(overlay, { autoAlpha: 0.94, duration: 0.36, ease: 'power1.out' }, 0)
+          tl.to(overlay, { autoAlpha: 0, duration: 0.85, ease: 'power2.inOut' }, 0.1)
+            .to(
+              '.death-overlay__veil',
+              { opacity: 0, duration: 0.85, ease: 'power1.inOut' },
+              0.1,
+            )
+            .to(
+              '.death-overlay__content',
+              { y: -14, scale: 1.03, duration: 0.85, ease: 'power2.inOut' },
+              0,
+            )
             .to(
               '.death-overlay__title',
-              { scale: 1.06, color: '#f59e47', duration: 0.45, ease: 'power2.out' },
+              { scale: 1.08, color: '#f59e47', duration: 0.75, ease: 'power2.out' },
               0,
             )
             .to(
               '.death-overlay__rings',
-              { rotation: 5, scale: 1.05, duration: 0.45, ease: 'power2.in' },
+              { rotation: 8, scale: 1.12, duration: 0.9, ease: 'power2.inOut' },
               0,
             )
             .to(
               ['.death-overlay__kicker', '.death-overlay__meta', '.death-overlay__loop'],
-              { autoAlpha: 0, duration: 0.24 },
+              { autoAlpha: 0, duration: 0.45, ease: 'power1.out' },
               0,
+            )
+            .to(
+              '.death-overlay__bar',
+              { scaleY: 0, duration: 0.8, ease: 'power2.inOut', stagger: 0.04 },
+              0.1,
             )
             .fromTo(
               '.death-overlay__sweep',
               { xPercent: 130, autoAlpha: 0 },
-              { xPercent: -130, autoAlpha: 0.55, duration: 0.45, ease: 'power2.in' },
+              { xPercent: -130, autoAlpha: 0.55, duration: 0.85, ease: 'power2.in' },
               0,
             );
         }
