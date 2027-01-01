@@ -75,7 +75,6 @@ export function CheckpointNav() {
           href="#top"
           aria-current={isActive('top') ? 'location' : undefined}
         >
-          <span className="checkpoint-nav__brand-mark" aria-hidden="true" />
           Re:Portfolio
         </a>
         <div className="checkpoint-nav__controls">
