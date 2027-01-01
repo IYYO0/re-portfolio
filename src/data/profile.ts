@@ -78,6 +78,20 @@ export const profile: Profile = {
   // },
   projects: [
     {
+      id: 'daycast',
+      title: 'Daycast',
+      summary:
+        'A tiny mood weather station — type a few words about your day and get a one-of-a-kind cut-paper forecast postcard.',
+      detail:
+        'A private, browser-only React and TypeScript toy. A deterministic local rulebook maps up to 120 characters to nine weather families and renders a 4:5 cut-paper SVG postcard with wry forecast copy. Visitors can keep up to eight forecasts in localStorage, restore or clear them, download the postcard as a 1600 × 2000 PNG, and copy a prompt-free caption. No accounts, no AI, and no network calls with entered words. Source code is available on GitHub at IYYO0/daycast.',
+      tags: ['React', 'TypeScript', 'Vite', 'SVG', 'Canvas', 'CSS'],
+      href: 'https://github.com/IYYO0/daycast',
+      preview: {
+        src: '/projects/daycast.webp',
+        alt: 'Daycast mood weather station showing the “How was your day?” prompt beside a cut-paper sunshine postcard with the forecast “Sunshine, mostly”.',
+      },
+    },
+    {
       id: 'aplikasi-turunan',
       title: 'Aplikasi Turunan',
       summary:

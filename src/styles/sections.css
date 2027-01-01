@@ -46,28 +46,6 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.checkpoint-nav__brand-mark {
-  flex: none;
-  width: 0.42rem;
-  height: 0.42rem;
-  margin-right: 0.55rem;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 0 3px rgba(245, 158, 71, 0.18);
-  transition:
-    transform var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
-}
-
-.checkpoint-nav__brand:hover .checkpoint-nav__brand-mark {
-  transform: scale(1.25);
-  box-shadow: 0 0 0 5px rgba(245, 158, 71, 0.16);
-}
-
-.checkpoint-nav__brand--active .checkpoint-nav__brand-mark {
-  box-shadow: 0 0 0 4px rgba(245, 158, 71, 0.22);
-}
-
 .checkpoint-nav__controls {
   display: flex;
   flex: 1 1 auto;
@@ -1591,12 +1569,6 @@
     letter-spacing: 0;
   }
 
-  .checkpoint-nav__brand-mark {
-    width: 0.36rem;
-    height: 0.36rem;
-    margin-right: 0.38rem;
-  }
-
   .checkpoint-nav__links {
     gap: 0.55rem;
     overflow-x: auto;
@@ -1649,10 +1621,6 @@
 
   .checkpoint-nav__brand {
     font-size: 0.95rem;
-  }
-
-  .checkpoint-nav__brand-mark {
-    margin-right: 0.28rem;
   }
 
   .checkpoint-nav__links {
