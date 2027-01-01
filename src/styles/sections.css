@@ -632,6 +632,20 @@
   transform: translateY(-2px);
 }
 
+.project__link--source {
+  border-color: var(--line-strong);
+  background: var(--paper-soft);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.project__link--source:hover {
+  border-color: var(--orange-deep);
+  background: rgba(245, 158, 71, 0.1);
+  box-shadow: none;
+  color: var(--orange-deep);
+}
+
 /* Skills */
 .skills {
   background: linear-gradient(180deg, transparent, rgba(47, 107, 79, 0.09), transparent);

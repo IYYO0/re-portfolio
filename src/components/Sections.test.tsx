@@ -44,19 +44,24 @@ describe('portfolio sections', () => {
     ).toHaveAttribute('href', 'https://aplikasi-turunan-orpin.vercel.app');
   });
 
-  it('shows the Daycast project with its preview image and GitHub source link', () => {
+  it('shows the Daycast project with its preview image, live app link, and GitHub source link', () => {
     render(<App />);
 
     const preview = screen.getByRole('img', { name: /daycast mood weather station/i });
     expect(preview).toHaveAttribute('src', '/projects/daycast.webp');
     expect(preview).toHaveAttribute('width', '1920');
     expect(preview).toHaveAttribute('height', '1200');
+
+    const daycastCard = preview.closest('article')!;
     expect(
-      screen.getByRole('link', { name: /open daycast source on github/i }),
+      screen.getByRole('link', { name: /open daycast live app/i }),
+    ).toHaveAttribute('href', 'https://daycast-nu.vercel.app');
+    expect(
+      within(daycastCard).getByRole('link', { name: /open project/i }),
+    ).toHaveAttribute('href', 'https://daycast-nu.vercel.app');
+    expect(
+      within(daycastCard).getByRole('link', { name: /view source/i }),
     ).toHaveAttribute('href', 'https://github.com/IYYO0/daycast');
-    const sourceLinks = screen.getAllByRole('link', { name: /view source/i });
-    expect(sourceLinks).toHaveLength(1);
-    expect(sourceLinks[0]).toHaveAttribute('href', 'https://github.com/IYYO0/daycast');
   });
 
   it('renders checkpoint navigation with anchors for every section', () => {

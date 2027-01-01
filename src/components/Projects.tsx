@@ -204,6 +204,7 @@ export function Projects({ projects = profile.projects }: ProjectsProps) {
               const isExpanded = expandedId === project.id;
               const detailId = `${baseId}-${project.id}`;
               const href = safeProjectHref(project.href);
+              const sourceHref = safeProjectHref(project.sourceHref);
               const sourceLink = isSourceLink(href);
 
               return (
@@ -242,6 +243,27 @@ export function Projects({ projects = profile.projects }: ProjectsProps) {
                           rel="noreferrer noopener"
                         >
                           {sourceLink ? 'View source' : 'Open project'}
+                          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path
+                              d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </a>
+                      ) : null}
+
+                      {sourceHref ? (
+                        <a
+                          className="project__link project__link--source"
+                          href={sourceHref}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          aria-label={`View source for ${project.title} on GitHub in a new tab`}
+                        >
+                          View source
                           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                             <path
                               d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"

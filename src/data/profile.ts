@@ -20,6 +20,7 @@ export interface Project {
   detail: string;
   tags: string[];
   href?: string;
+  sourceHref?: string;
   preview?: {
     src: string;
     alt: string;
@@ -85,7 +86,8 @@ export const profile: Profile = {
       detail:
         'A browser-only toy built with React, TypeScript, and Vite. It reads up to 120 characters, picks one of nine weather moods with a local rulebook, and draws a 4:5 SVG postcard with a wry forecast. Your last eight forecasts stay in localStorage, and you can restore or clear them. You can also save the postcard as a 1600 × 2000 PNG or copy a caption to share. No accounts, no AI, and nothing you type leaves the browser. Source code is on GitHub.',
       tags: ['React', 'TypeScript', 'Vite', 'SVG', 'Canvas', 'CSS'],
-      href: 'https://github.com/IYYO0/daycast',
+      href: 'https://daycast-nu.vercel.app',
+      sourceHref: 'https://github.com/IYYO0/daycast',
       preview: {
         src: '/projects/daycast.webp',
         alt: 'Daycast mood weather station with the “How was your day?” prompt and a cut-paper sunshine postcard reading “Sunshine, mostly”.',

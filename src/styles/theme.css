@@ -191,6 +191,10 @@
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
 }
 
+.dark .project__link--source:hover {
+  box-shadow: none;
+}
+
 /* Skills */
 .dark .skills {
   background: linear-gradient(180deg, transparent, rgba(172, 172, 172, 0.04), transparent);
