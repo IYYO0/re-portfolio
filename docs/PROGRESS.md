@@ -2,7 +2,7 @@
 
 ## Current state
 
-- **Current branch:** `2026-12-30-website-loop-setup` (pushed to `origin`; merge/PR pending)
+- **Current branch:** `main` (merged from `2026-12-30-website-loop-setup` and pushed to `origin`)
 - **Next slice:** finish reviewing `src/data/profile.ts` content (slice 2 in `ROADMAP.md`).
 - **Published releases:** `v1.0.0` (`71bb333`) and `version2` (`9bc2f18`); untouched.
 - **Last verification:** `npm test` — 81 tests passing; `npm run build` — passing; Daycast card checked in desktop and mobile Chromium with reduced motion.
