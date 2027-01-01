@@ -102,6 +102,7 @@ export const profile: Profile = {
         "A web app built with React, Vite, and Tailwind CSS. It works through derivatives, indefinite integrals, and definite integrals with KaTeX steps, plots functions with tangent lines, and falls back to Simpson's rule when there's no closed form. It accepts bounds like pi/2 and flags improper integrals. Source code is on GitHub.",
       tags: ['React', 'Vite', 'Tailwind CSS', 'KaTeX', 'JavaScript'],
       href: 'https://aplikasi-turunan-orpin.vercel.app',
+      sourceHref: 'https://github.com/IYYO0/aplikasi-turunan',
       preview: {
         src: '/projects/aplikasi-turunan.webp',
         alt: 'KalkuLab web app showing the derivative module with quick examples, a function input, and the calculate button.',

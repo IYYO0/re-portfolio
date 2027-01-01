@@ -42,6 +42,10 @@ describe('portfolio sections', () => {
     expect(
       screen.getByRole('link', { name: /open aplikasi turunan live app/i }),
     ).toHaveAttribute('href', 'https://aplikasi-turunan-orpin.vercel.app');
+    const aplikasiCard = preview.closest('article')!;
+    expect(
+      within(aplikasiCard).getByRole('link', { name: /view source/i }),
+    ).toHaveAttribute('href', 'https://github.com/IYYO0/aplikasi-turunan');
   });
 
   it('shows the Daycast project with its preview image, live app link, and GitHub source link', () => {
@@ -57,11 +61,11 @@ describe('portfolio sections', () => {
       screen.getByRole('link', { name: /open daycast live app/i }),
     ).toHaveAttribute('href', 'https://daycast-nu.vercel.app');
     expect(
-      within(daycastCard).getByRole('link', { name: /open project/i }),
-    ).toHaveAttribute('href', 'https://daycast-nu.vercel.app');
-    expect(
       within(daycastCard).getByRole('link', { name: /view source/i }),
     ).toHaveAttribute('href', 'https://github.com/IYYO0/daycast');
+    expect(
+      within(daycastCard).queryByRole('link', { name: /open project/i }),
+    ).not.toBeInTheDocument();
   });
 
   it('renders checkpoint navigation with anchors for every section', () => {

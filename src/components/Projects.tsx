@@ -18,20 +18,10 @@ function displayHost(href?: string): string {
   }
 }
 
-function isSourceLink(href?: string): boolean {
-  if (!href) return false;
-  try {
-    return new URL(href).hostname.replace(/^www\./, '') === 'github.com';
-  } catch {
-    return false;
-  }
-}
-
 function ProjectPreview({ project, href }: { project: Project; href?: string }) {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const preview = project.preview;
-  const sourceLink = isSourceLink(href);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -110,7 +100,7 @@ function ProjectPreview({ project, href }: { project: Project; href?: string }) 
             <span />
           </span>
           <span className="project__window-url">{displayHost(href)}</span>
-          <span className="project__window-live">{sourceLink ? 'Source' : 'Live'}</span>
+          <span className="project__window-live">Live</span>
         </div>
 
         {href ? (
@@ -119,15 +109,11 @@ function ProjectPreview({ project, href }: { project: Project; href?: string }) 
             href={href}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label={
-              sourceLink
-                ? `Open ${project.title} source on GitHub in a new tab`
-                : `Open ${project.title} live app in a new tab`
-            }
+            aria-label={`Open ${project.title} live app in a new tab`}
           >
             {image}
             <span className="project__shot-cta" aria-hidden="true">
-              {sourceLink ? 'View source' : 'Open live app'}
+              Open live app
               <svg viewBox="0 0 16 16" fill="none">
                 <path
                   d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"
@@ -205,7 +191,6 @@ export function Projects({ projects = profile.projects }: ProjectsProps) {
               const detailId = `${baseId}-${project.id}`;
               const href = safeProjectHref(project.href);
               const sourceHref = safeProjectHref(project.sourceHref);
-              const sourceLink = isSourceLink(href);
 
               return (
                 <article
@@ -235,26 +220,6 @@ export function Projects({ projects = profile.projects }: ProjectsProps) {
                     ) : null}
 
                     <div className="project__actions">
-                      {href ? (
-                        <a
-                          className="project__link project__link--primary"
-                          href={href}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                        >
-                          {sourceLink ? 'View source' : 'Open project'}
-                          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                            <path
-                              d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </a>
-                      ) : null}
-
                       {sourceHref ? (
                         <a
                           className="project__link project__link--source"

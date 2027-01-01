@@ -644,6 +644,7 @@
   background: rgba(245, 158, 71, 0.1);
   box-shadow: none;
   color: var(--orange-deep);
+  transform: none;
 }
 
 /* Skills */
