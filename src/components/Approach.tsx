@@ -15,8 +15,7 @@ export function Approach() {
               suffix="."
             />
             <p className="approach__lead">
-              A simple way of building: cut the busywork, learn by making, and leave
-              something useful behind.
+              A few habits I keep coming back to.
             </p>
           </div>
 

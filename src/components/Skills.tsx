@@ -24,7 +24,7 @@ export function Skills() {
             />
           </div>
           <p className="skills__lead">
-            The tools and habits I depend on when shaping interface work.
+            Tools I reach for, and a few things I'm still learning.
           </p>
         </div>
 

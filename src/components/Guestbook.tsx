@@ -282,7 +282,7 @@ export function Guestbook() {
             </span>{' '}
             Guestbook
           </h3>
-          <p className="guestbook__subtitle">Leave a message and say hello.</p>
+          <p className="guestbook__subtitle">Say hi or leave a note.</p>
         </div>
         <span className="guestbook__live">
           <span className="guestbook__live-dot" aria-hidden="true" />
@@ -305,7 +305,7 @@ export function Guestbook() {
             data-lenis-prevent
           >
             {messages.length === 0 ? (
-              <div className="guestbook__empty">No messages yet. Be the first to say hello!</div>
+              <div className="guestbook__empty">No messages yet. Say hello.</div>
             ) : (
               messages.map((message) => (
                 <MessageRow

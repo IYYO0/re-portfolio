@@ -5,7 +5,7 @@ Each slice should be small enough to implement, verify, and ship in one focused 
 | # | Slice | User value | Status |
 |---|-------|------------|--------|
 | 1 | Ship pending browser title (`Re:Portfolio`) and navbar brand-dot cleanup | Cleaner, more personal header identity | shipped |
-| 2 | Review `src/data/profile.ts` content for freshness and clarity | Recruiters see accurate current work and links | in progress |
+| 2 | Review `src/data/profile.ts` content for freshness and clarity | Recruiters see accurate current work and links | shipped |
 | 3 | Add an automated browser smoke check for theme toggle, loop checkpoint, and guestbook | Catch regressions in key interactions | planned |
 | 4 | Accessibility and keyboard-focus audit across sections | More visitors can use the site comfortably | planned |
 | 5 | Image/font loading and Lighthouse performance pass | Faster first load on mobile | planned |

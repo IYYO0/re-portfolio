@@ -172,7 +172,7 @@ export function Projects({ projects = profile.projects }: ProjectsProps) {
             />
           </div>
           <p className="projects__lead">
-            Selected builds, with the decisions behind each one.
+            Projects I've built, with notes on how they work.
           </p>
         </div>
 

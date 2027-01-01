@@ -165,7 +165,7 @@ export function Hero() {
 
         <div className="hero__actions hero__reveal">
           <a className="btn btn--primary" href="#projects">
-            {profile.projects.length > 0 ? 'View selected work' : 'See upcoming work'}
+            {profile.projects.length > 0 ? 'See my work' : 'See upcoming work'}
           </a>
           <a className="btn btn--ghost" href="#contact">
             Say hi

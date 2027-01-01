@@ -67,8 +67,8 @@ export function Contact() {
               suffix="."
             />
             <p className="contact__lead">
-              Have a project in mind, a role to fill, or just want to compare notes? Send a
-              message and I will get back to you.
+              Have a project, a job, or just want to talk? Send a message and I'll get back to
+              you.
             </p>
 
             <div className="contact__email-row">

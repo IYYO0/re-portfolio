@@ -14,7 +14,7 @@ describe('Hero', () => {
       'role',
       'switch',
     );
-    expect(screen.getByRole('link', { name: /view selected work/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /see my work/i })).toHaveAttribute(
       'href',
       '#projects',
     );

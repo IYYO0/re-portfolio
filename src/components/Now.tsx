@@ -14,7 +14,7 @@ export function Now() {
               text="Now"
               suffix="."
             />
-            <p className="now__lead">What has my attention at the moment.</p>
+            <p className="now__lead">What I'm working on and learning right now.</p>
           </div>
 
           <dl className="now__list">

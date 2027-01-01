@@ -53,8 +53,8 @@ export interface Profile {
 export const profile: Profile = {
   name: 'Dario',
   role: 'AI Engineer / Student',
-  tagline: 'Lazy by design, creative by nature, always exploring.',
-  bio: "I'm Muhammad Dario Eshan — a student and AI engineer from Bekasi. I'm lazy in the efficient way: I'd rather find a clever, creative shortcut than repeat busywork, and I love exploring new ideas, tools, and ways of building along the way.",
+  tagline: 'Lazy in the useful way. I look for shortcuts, then build things.',
+  bio: "I'm Muhammad Dario Eshan, a student and AI engineer from Bekasi. I'm lazy in the efficient way: I'd rather find a clever shortcut than repeat busywork, and I like trying new tools and building things that actually run.",
   location: 'Bekasi, Indonesia',
   email: 'muhammaddarioeshan@gmail.com',
   socials: [
@@ -81,28 +81,28 @@ export const profile: Profile = {
       id: 'daycast',
       title: 'Daycast',
       summary:
-        'A tiny mood weather station — type a few words about your day and get a one-of-a-kind cut-paper forecast postcard.',
+        'A tiny mood weather station. Type a few words about your day and get a cut-paper forecast postcard.',
       detail:
-        'A private, browser-only React and TypeScript toy. A deterministic local rulebook maps up to 120 characters to nine weather families and renders a 4:5 cut-paper SVG postcard with wry forecast copy. Visitors can keep up to eight forecasts in localStorage, restore or clear them, download the postcard as a 1600 × 2000 PNG, and copy a prompt-free caption. No accounts, no AI, and no network calls with entered words. Source code is available on GitHub at IYYO0/daycast.',
+        'A browser-only toy built with React, TypeScript, and Vite. It reads up to 120 characters, picks one of nine weather moods with a local rulebook, and draws a 4:5 SVG postcard with a wry forecast. Your last eight forecasts stay in localStorage, and you can restore or clear them. You can also save the postcard as a 1600 × 2000 PNG or copy a caption to share. No accounts, no AI, and nothing you type leaves the browser. Source code is on GitHub.',
       tags: ['React', 'TypeScript', 'Vite', 'SVG', 'Canvas', 'CSS'],
       href: 'https://github.com/IYYO0/daycast',
       preview: {
         src: '/projects/daycast.webp',
-        alt: 'Daycast mood weather station showing the “How was your day?” prompt beside a cut-paper sunshine postcard with the forecast “Sunshine, mostly”.',
+        alt: 'Daycast mood weather station with the “How was your day?” prompt and a cut-paper sunshine postcard reading “Sunshine, mostly”.',
       },
     },
     {
       id: 'aplikasi-turunan',
       title: 'Aplikasi Turunan',
       summary:
-        'KalkuLab v2 — an interactive Calculus 1 calculator for derivatives and integrals, with step-by-step solutions and live graphs.',
+        'KalkuLab v2: a Calculus 1 calculator that solves derivatives and integrals step by step and draws the graphs.',
       detail:
-        'A web app built with React, Vite, and Tailwind CSS. It computes derivatives, indefinite integrals, and definite integrals with KaTeX-rendered steps, interactive function plots, tangent lines, and Simpson-rule fallback when no closed form exists. Supports expression bounds like pi/2 and flags improper integrals. Source code is available on GitHub at IYYO0/aplikasi-turunan.',
+        "A web app built with React, Vite, and Tailwind CSS. It works through derivatives, indefinite integrals, and definite integrals with KaTeX steps, plots functions with tangent lines, and falls back to Simpson's rule when there's no closed form. It accepts bounds like pi/2 and flags improper integrals. Source code is on GitHub.",
       tags: ['React', 'Vite', 'Tailwind CSS', 'KaTeX', 'JavaScript'],
       href: 'https://aplikasi-turunan-orpin.vercel.app',
       preview: {
         src: '/projects/aplikasi-turunan.webp',
-        alt: 'KalkuLab web app showing the derivative module, quick examples, function input, and the calculate action.',
+        alt: 'KalkuLab web app showing the derivative module with quick examples, a function input, and the calculate button.',
       },
     },
   ],
@@ -123,25 +123,25 @@ export const profile: Profile = {
   approach: [
     {
       title: 'Shortcut over busywork',
-      body: "I'm lazy in the efficient way: I'd rather find a clever, creative shortcut than repeat busywork.",
+      body: "If something is boring and repeats, I'd rather spend time finding a shortcut than keep doing it.",
     },
     {
       title: 'Learn by making',
-      body: 'New tools and ideas stick when I can turn them into something that actually runs.',
+      body: 'I learn new tools fastest when I use them to build something that works.',
     },
     {
       title: 'Keep it usable',
-      body: 'From a model to an interface, the point is work that people can understand and use.',
+      body: 'A model or a page only matters if someone can understand it and use it.',
     },
   ],
   focus: [
     {
       label: 'Building',
-      value: 'KalkuLab v2 (Aplikasi Turunan) — a step-by-step Calculus 1 calculator.',
+      value: 'KalkuLab v2 (Aplikasi Turunan), a step-by-step Calculus 1 calculator.',
     },
     {
       label: 'Exploring',
-      value: 'LLM APIs, prompt engineering, data visualization, and rapid prototyping.',
+      value: 'LLM APIs, prompt engineering, data visualization, and building quick prototypes.',
     },
     {
       label: 'Studying',
@@ -149,7 +149,7 @@ export const profile: Profile = {
     },
     {
       label: 'Open to',
-      value: 'Conversations about AI, interfaces, and ideas worth building.',
+      value: 'Messages about AI, interfaces, or a project idea.',
     },
   ],
 };
